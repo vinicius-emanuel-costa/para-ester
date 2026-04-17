@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#b5325a"/>
+<title>Ester &amp; Vinícius 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --rose:#b5325a;--rose-lt:#e05080;
+  --gold:#c9954c;--gold-lt:#f5d8a0;
+  --dark:#1a0510;--white:#ffffff;
+}
+html,body{overflow:hidden;height:100%;width:100%;}
+html{overscroll-behavior:none;scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:'Montserrat',sans-serif;font-weight:300;cursor:none;-webkit-font-smoothing:antialiased;}
+img{display:block;width:100%;object-fit:cover}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ── CURSOR ── */
+#cursor{position:fixed;width:16px;height:16px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+#cursor svg{width:100%;height:100%}
+@media(hover:none){#cursor{display:none}}
+
+/* ── PROGRESS ── */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));background-size:200%;z-index:9000;width:0%;animation:shimmer 3s linear infinite;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── DOTS ── */
+#dots{position:fixed;right:.9rem;top:50%;transform:translateY(-50%);z-index:9000;display:flex;flex-direction:column;gap:.55rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);border:none;cursor:pointer;transition:all .3s ease;}
+.dot.active{background:var(--rose-lt);transform:scale(1.8);}
+
+/* ── HEARTS / SPARKLE / RIPPLE / CONFETTI ── */
+#hearts-canvas{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.fheart{position:absolute;animation:frise linear both;font-size:1.1rem;opacity:0;user-select:none;pointer-events:none;}
+@keyframes frise{0%{opacity:0;transform:translateY(0) scale(.8)}10%{opacity:.5}90%{opacity:.15}100%{opacity:0;transform:translateY(-100vh) scale(.6) rotate(25deg)}}
+.spark{position:fixed;pointer-events:none;z-index:99998;font-size:.8rem;animation:sparkFly .7s ease forwards;transform:translate(-50%,-50%);}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-250%) scale(0)}}
+.ripple-heart{position:fixed;pointer-events:none;z-index:99997;animation:rip .65s ease forwards;}
+@keyframes rip{0%{opacity:1;transform:translate(-50%,-50%) scale(0)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-180%) scale(.7)}}
+.confetti-piece{position:fixed;pointer-events:none;z-index:99996;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(255,255,255,.09);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:.7rem 1.5rem;font-size:.78rem;letter-spacing:.05em;color:#fff;z-index:9500;opacity:0;transition:all .4s ease;white-space:nowrap;pointer-events:none;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── EASTER EGG ── */
+#egg-popup{position:fixed;inset:0;z-index:98000;display:none;align-items:center;justify-content:center;padding:2rem;background:rgba(10,2,8,.92);backdrop-filter:blur(12px);}
+#egg-popup.open{display:flex;}
+.egg-card{background:linear-gradient(135deg,#2a0a1c,#1a0510);border:1px solid rgba(201,149,76,.3);border-radius:24px;padding:2.5rem 2rem;text-align:center;max-width:340px;animation:lbPop .4s cubic-bezier(.34,1.56,.64,1) both;}
+.egg-emoji{font-size:3rem;margin-bottom:1rem;display:block;animation:heartbeat 1.5s infinite}
+.egg-title{font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--gold-lt);margin-bottom:1rem;}
+.egg-text{font-size:.88rem;line-height:1.9;color:rgba(255,255,255,.78);}
+.egg-close{margin-top:1.5rem;padding:.7rem 2rem;border:1px solid rgba(255,255,255,.2);border-radius:40px;color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.05);transition:all .3s}
+.egg-close:active{background:var(--rose);border-color:var(--rose)}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* ════════════ CAPA ════════════ */
+#capa{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dark);overflow:hidden;transition:opacity .9s ease,transform .9s ease;}
+#capa.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+.capa-photo{position:absolute;inset:0;background:url('fotos-capitulos/noivado/f01.jpeg') center/cover no-repeat;filter:brightness(.3) saturate(.5);}
+.capa-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");opacity:.5;mix-blend-mode:overlay;pointer-events:none;}
+.capa-content{position:relative;text-align:center;padding:2rem}
+.capa-label{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1.5rem;animation:fadeUp .8s .3s both;}
+.capa-title{font-family:'Great Vibes',cursive;font-size:clamp(4rem,18vw,8rem);color:#fff;line-height:1.05;text-shadow:0 4px 40px rgba(181,50,90,.5);animation:fadeUp .8s .5s both;}
+.capa-amp{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,12vw,5.5rem);color:var(--gold-lt);display:block;margin:.1em 0;}
+.capa-date{font-family:'Cormorant Garamond',serif;font-size:clamp(.9rem,4vw,1.2rem);color:rgba(255,255,255,.5);letter-spacing:.2em;margin-top:1.5rem;animation:fadeUp .8s .7s both;}
+.capa-btn{margin-top:2.5rem;padding:1rem 2.8rem;border:1px solid rgba(255,255,255,.28);border-radius:50px;color:#fff;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;background:rgba(255,255,255,.05);backdrop-filter:blur(6px);transition:all .3s;animation:fadeUp .8s .9s both;}
+.capa-btn:hover,.capa-btn:active{background:var(--rose);border-color:var(--rose);transform:scale(1.05);}
+.capa-hint{position:absolute;bottom:2.5rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.22);animation:pulse 2s 2s infinite;}
+.capa-egg-hint{position:absolute;bottom:.9rem;font-size:.6rem;color:rgba(255,255,255,.1);letter-spacing:.15em;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.22}50%{opacity:.6}}
+
+/* ════════════ STAGE ════════════ */
+#stage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;width:100vw;height:100vh;scrollbar-width:thin;scrollbar-color:rgba(181,50,90,.15) transparent;}
+#stage::-webkit-scrollbar{height:3px}
+#stage::-webkit-scrollbar-track{background:transparent}
+#stage::-webkit-scrollbar-thumb{background:rgba(181,50,90,.25);border-radius:2px}
+
+/* ── SLIDE ── */
+.slide{flex:0 0 100vw;width:100vw;height:100vh;scroll-snap-align:start;position:relative;overflow:hidden;}
+.slide.v-scroll{overflow-y:auto;overflow-x:hidden;}
+
+/* ── CHAPTER + STRIP slide ── */
+.ch-slide{display:flex;flex-direction:column;}
+.ch-part{flex:0 0 62%;height:62%;overflow:hidden;position:relative;}
+.strip-part{flex:0 0 38%;height:38%;background:var(--dark);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:.2rem;}
+.ch-part .ch{min-height:100%;height:100%;padding:1.4rem 1.6rem;}
+.slide-solo .ch{min-height:100vh;height:100vh;padding:3rem 1.6rem;}
+
+/* ── CHAPTER layout ── */
+.ch{position:relative;display:flex;align-items:center;gap:1.4rem;background:#1a0510;overflow:hidden;}
+.ch::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 50%,rgba(181,50,90,.1) 0%,transparent 65%);pointer-events:none;}
+.ch-text{flex:1;position:relative;z-index:2;min-width:0;}
+
+/* Frame dourada */
+.ch-frame-wrap{flex:0 0 clamp(110px,35%,170px);position:relative;z-index:2;align-self:center;}
+.ch-part .ch-frame-wrap{flex:0 0 clamp(95px,30%,145px);}
+.ch-frame{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 1px rgba(201,149,76,.12),0 0 0 5px rgba(201,149,76,.06),0 0 0 6px var(--gold),0 0 0 8px rgba(201,149,76,.08),0 12px 40px rgba(0,0,0,.75);animation:frameGlow 3s ease-in-out infinite;}
+@keyframes frameGlow{0%,100%{box-shadow:0 0 0 1px rgba(201,149,76,.12),0 0 0 5px rgba(201,149,76,.06),0 0 0 6px var(--gold),0 0 0 8px rgba(201,149,76,.08),0 12px 40px rgba(0,0,0,.75);}50%{box-shadow:0 0 0 1px rgba(201,149,76,.28),0 0 0 5px rgba(201,149,76,.11),0 0 0 6px var(--gold),0 0 0 8px rgba(201,149,76,.18),0 12px 45px rgba(201,149,76,.22),0 0 22px rgba(201,149,76,.12);}}
+.ch-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.ch-frame-wrap::before,.ch-frame-wrap::after{content:'✦';position:absolute;font-size:.65rem;color:var(--gold);z-index:10;opacity:.9;line-height:1;}
+.ch-frame-wrap::before{top:-8px;left:-8px;}
+.ch-frame-wrap::after{bottom:-8px;right:-8px;}
+.frame-corner-tr,.frame-corner-bl{position:absolute;font-size:.65rem;color:var(--gold);z-index:10;opacity:.9;line-height:1;}
+.frame-corner-tr{top:-8px;right:-8px;}
+.frame-corner-bl{bottom:-8px;left:-8px;}
+
+/* Dramatic words */
+.dw{overflow:hidden;margin-bottom:.06em}
+.dw span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.5rem,6vw,3.2rem);line-height:1.08;transform:translateY(110%);transition:transform .85s cubic-bezier(.16,1,.3,1);}
+.ch-part .dw span{font-size:clamp(1.15rem,4.2vw,2.1rem);}
+.dw span.show{transform:translateY(0)}
+.dw span.gold{color:var(--gold-lt)}
+.dw span.rose{color:#f4a0b5}
+
+.ch-meta{margin-top:1rem;opacity:0;transform:translateY(20px);transition:opacity .7s .5s ease,transform .7s .5s ease;}
+.ch-part .ch-meta{margin-top:.7rem;}
+.ch.in-view .ch-meta{opacity:1;transform:none}
+.ch-meta-tag{font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.55rem;}
+.ch-meta-text{font-size:.82rem;line-height:1.9;color:rgba(255,255,255,.65);}
+.ch-part .ch-meta-text{font-size:.72rem;line-height:1.8;}
+
+.tap-reveal{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;padding:.5rem .95rem;border:1px solid rgba(255,255,255,.16);border-radius:40px;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);cursor:pointer;transition:all .3s;background:rgba(255,255,255,.03);}
+.tap-reveal:active{background:rgba(181,50,90,.2);border-color:var(--rose-lt);color:#fff;transform:scale(.97)}
+.tr-icon{font-size:.92rem;animation:tapBounce 1.6s infinite}
+@keyframes tapBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.reveal-box{display:none}
+
+/* ── MODAL REVEAL ── */
+#reveal-modal{position:fixed;inset:0;z-index:7000;background:rgba(15,3,10,.94);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:2rem 1.4rem;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+#reveal-modal.open{opacity:1;pointer-events:all;}
+.rm-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,149,76,.22);border-radius:24px;padding:2.2rem 1.8rem;width:100%;max-width:420px;animation:lbPop .35s cubic-bezier(.34,1.56,.64,1) both;max-height:82vh;overflow-y:auto;}
+.rm-emoji{font-size:2.8rem;margin-bottom:.9rem;display:block;text-align:center;}
+.rm-text{font-size:.9rem;line-height:2.1;color:rgba(255,255,255,.8);text-align:left;}
+.rm-text p{margin-bottom:.9rem;}
+.rm-close{margin-top:1.5rem;display:block;width:100%;padding:.8rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;color:rgba(255,255,255,.45);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.04);cursor:pointer;transition:all .25s;}
+.rm-close:active{background:var(--rose);border-color:var(--rose);color:#fff;}
+
+/* ── STRIP ── */
+.strip-section{padding:.6rem 0 0;background:var(--dark);}
+.strip-header{padding:0 1.4rem .65rem;font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-lt);opacity:.85;}
+.strip-track{display:flex;gap:.7rem;padding:0 1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.strip-track::-webkit-scrollbar{display:none}
+.strip-card{flex:0 0 56vw;max-width:210px;scroll-snap-align:start;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:3/4;}
+.strip-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.strip-card:active img{transform:scale(1.06)}
+.strip-card .sc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,5,16,.85) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:.7rem;}
+.strip-card:hover .sc-overlay{opacity:1}
+.sc-label{font-size:.7rem;color:rgba(255,255,255,.88);font-family:'Cormorant Garamond',serif;font-style:italic;}
+.strip-dots{display:flex;justify-content:center;gap:.5rem;margin-top:.65rem;}
+.sd{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.16);transition:all .3s}
+.sd.on{background:var(--rose-lt);transform:scale(1.5)}
+
+/* ── STATS ── */
+#s-stats{background:var(--dark);}
+.stats-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.8rem;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.06);border-radius:20px;overflow:hidden;margin-top:1.8rem;width:100%;max-width:520px;}
+.stat-item{background:rgba(255,255,255,.03);padding:1.8rem 1.2rem;text-align:center;transition:background .3s;}
+.stat-item:active{background:rgba(181,50,90,.15)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold-lt);line-height:1;}
+.stat-lbl{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-top:.4rem;}
+
+/* ── COUNTDOWN ── */
+#s-countdown{background:linear-gradient(160deg,#1a0510 0%,#2a0a1c 50%,#1a0510 100%);}
+.cd-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.8rem;position:relative;}
+.cd-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(181,50,90,.16) 0%,transparent 70%);}
+.cd-title{font-family:'Great Vibes',cursive;font-size:clamp(2rem,10vw,4.5rem);color:rgba(255,255,255,.92);margin-bottom:.4rem;position:relative;}
+.cd-sub{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:2.8rem;position:relative;}
+.cd-grid{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;}
+.cd-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.3rem 1.1rem;min-width:78px;backdrop-filter:blur(10px);}
+.cd-n{font-size:3rem;font-weight:200;line-height:1;font-family:'Montserrat',sans-serif;}
+.cd-l{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.3rem;}
+.cd-date{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,4vw,1.5rem);color:rgba(255,255,255,.42);margin-top:2.4rem;position:relative;}
+.cd-church{font-size:.62rem;color:rgba(255,255,255,.22);margin-top:.4rem;letter-spacing:.14em;}
+
+/* ── GALERIA ── */
+#s-galeria{background:var(--dark);}
+.gal-inner{min-height:100%;padding:3rem 0 5rem;}
+.gal-top{padding:0 1.5rem 1.6rem;}
+.gallery-masonry{column-count:2;column-gap:6px;padding:0 6px;}
+.gal-item{break-inside:avoid;margin-bottom:6px;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;}
+.gal-item img{width:100%;display:block;transition:transform .4s ease;}
+.gal-item:active img{transform:scale(1.07)}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(181,50,90,.5) 0%,transparent 60%);opacity:0;transition:opacity .3s;}
+.gal-item:hover .gal-overlay{opacity:1}
+
+/* ── LIGHTBOX ── */
+#lb{position:fixed;inset:0;z-index:99000;background:rgba(8,1,6,.96);display:none;align-items:center;justify-content:center;padding:1rem;flex-direction:column;}
+#lb.open{display:flex;}
+#lb-img{max-width:min(92vw,640px);max-height:82svh;border-radius:12px;object-fit:contain;animation:lbPop .3s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes lbPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+#lb-close{position:fixed;top:1rem;right:1rem;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+#lb-close:active{background:rgba(220,50,50,.4)}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:1.7rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.lb-nav:active{background:rgba(255,255,255,.18)}
+#lb-prev{left:.4rem}#lb-next{right:.4rem}
+#lb-ctr{margin-top:.8rem;font-size:.68rem;color:rgba(255,255,255,.28);letter-spacing:.1em;}
+
+/* ── CARTA ── */
+#s-carta{background:linear-gradient(160deg,#200816 0%,#1a0510 100%);}
+.carta-inner{min-height:100%;padding:3.5rem 1.8rem 5rem;position:relative;}
+.carta-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(201,149,76,.07) 0%,transparent 65%);}
+.carta-deco{font-size:2.8rem;filter:drop-shadow(0 4px 20px rgba(181,50,90,.4));margin-bottom:1rem;text-align:center;animation:heartbeat 2.2s infinite;position:relative;}
+.carta-title{font-family:'Great Vibes',cursive;font-size:clamp(2.8rem,11vw,5rem);color:rgba(255,255,255,.92);text-align:center;margin-bottom:2rem;position:relative;line-height:1.1;}
+.carta-card{background:rgba(255,255,255,.035);border:1px solid rgba(201,149,76,.15);border-radius:22px;padding:2.2rem 1.8rem;backdrop-filter:blur(14px);position:relative;}
+.carta-greeting{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;color:var(--gold-lt);margin-bottom:1.5rem;line-height:1.3;}
+.carta-p{font-size:.9rem;line-height:2.15;color:rgba(255,255,255,.75);margin-bottom:1.1rem;}
+.carta-p strong{color:rgba(255,255,255,.95);font-weight:400;}
+.carta-p em{color:var(--gold-lt);font-style:italic;}
+.carta-sign{font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--rose-lt);text-align:right;margin-top:1.8rem;line-height:1.3;}
+.carta-hearts{text-align:center;font-size:1.3rem;letter-spacing:.5em;margin-top:.8rem;opacity:.7;}
+
+/* ── QUIZ ── */
+#s-quiz{background:linear-gradient(180deg,#1a0510 0%,#200818 50%,#1a0510 100%);}
+.quiz-inner{min-height:100%;padding:3rem 1.6rem 4rem;position:relative;}
+.quiz-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(181,50,90,.1) 0%,transparent 65%);}
+.quiz-header{text-align:center;margin-bottom:2rem;position:relative;}
+.quiz-tag{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.8rem;}
+.quiz-title{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,10vw,4.5rem);color:#fff;}
+.quiz-sub{font-size:.78rem;color:rgba(255,255,255,.38);margin-top:.5rem;line-height:1.7;}
+.quiz-progress-wrap{margin-bottom:1.5rem;}
+.quiz-progress-track{height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:2px;transition:width .5s ease;width:0%;}
+.quiz-progress-label{font-size:.6rem;color:rgba(255,255,255,.28);letter-spacing:.15em;margin-top:.5rem;text-align:right;}
+.quiz-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:1.7rem 1.4rem;backdrop-filter:blur(12px);animation:qCardIn .4s ease both;}
+@keyframes qCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.quiz-q-num{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.6rem;}
+.quiz-q-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,4.5vw,1.5rem);color:#fff;line-height:1.45;margin-bottom:1.3rem;}
+.quiz-q-emoji{font-size:1.9rem;margin-bottom:.7rem;display:block;}
+.quiz-options{display:flex;flex-direction:column;gap:.55rem;}
+.quiz-opt{padding:.8rem 1rem;border:1px solid rgba(255,255,255,.1);border-radius:13px;font-size:.82rem;color:rgba(255,255,255,.7);background:rgba(255,255,255,.03);text-align:left;cursor:pointer;transition:all .22s ease;display:flex;align-items:center;gap:.7rem;}
+.quiz-opt:hover{border-color:rgba(255,255,255,.22);color:#fff;transform:translateX(4px)}
+.quiz-opt.correct{border-color:#4ade80;background:rgba(74,222,128,.1);color:#4ade80;}
+.quiz-opt.correct::after{content:'✓';position:absolute;right:1rem;font-weight:700;}
+.quiz-opt.wrong{border-color:#f87171;background:rgba(248,113,113,.1);color:#f87171;}
+.quiz-opt.wrong::after{content:'✗';position:absolute;right:1rem;font-weight:700;}
+.quiz-opt{position:relative}
+.quiz-opt.disabled{pointer-events:none;}
+.opt-letter{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;font-weight:500;}
+#quiz-result{display:none;text-align:center;padding:.5rem 0;animation:qCardIn .5s ease both;}
+.result-emoji{font-size:4rem;margin-bottom:1rem;display:block;}
+.result-title{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,10vw,4rem);margin-bottom:.8rem;}
+.result-score{font-size:.95rem;color:rgba(255,255,255,.55);margin-bottom:1rem;}
+.result-msg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,4vw,1.4rem);line-height:1.65;margin-bottom:1.5rem;padding:1.1rem 1.2rem;background:rgba(255,255,255,.04);border-radius:16px;border:1px solid rgba(255,255,255,.07);}
+.result-kiss{font-size:3.5rem;animation:kissBounce 1s infinite;display:block;margin-bottom:.5rem;}
+@keyframes kissBounce{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.25)}}
+.quiz-restart-btn{display:inline-block;padding:.9rem 2rem;border:1px solid rgba(255,255,255,.18);border-radius:40px;color:#fff;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;background:rgba(255,255,255,.05);transition:all .3s;cursor:pointer;}
+.quiz-restart-btn:active{background:var(--rose);border-color:var(--rose)}
+
+/* ── GAMES ── */
+#s-games{background:linear-gradient(180deg,#1a0510 0%,#200818 100%);}
+.games-inner{min-height:100%;padding:2.5rem 1.4rem 5rem;}
+.games-header{text-align:center;margin-bottom:1.5rem;}
+.game-tabs{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;}
+.gtab{padding:.45rem .9rem;border:1px solid rgba(255,255,255,.1);border-radius:20px;font-size:.6rem;letter-spacing:.08em;color:rgba(255,255,255,.4);transition:all .2s;text-transform:uppercase;}
+.gtab.active{background:var(--rose);border-color:var(--rose);color:#fff;}
+.game-panel{display:none;}
+.game-panel.gp-show{display:block;}
+.game-block{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:1.6rem 1.3rem;}
+.game-tag{font-size:.56rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.4rem;}
+.game-title{font-family:'Great Vibes',cursive;font-size:2.1rem;color:#fff;margin-bottom:.3rem;}
+.game-sub{font-size:.74rem;color:rgba(255,255,255,.32);margin-bottom:1.2rem;}
+.game-btn{display:block;width:100%;margin-top:.9rem;padding:.78rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;color:rgba(255,255,255,.55);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .22s;}
+.game-btn:active{background:var(--rose);border-color:var(--rose);color:#fff;}
+.game-msg{margin-top:.9rem;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--gold-lt);min-height:1.5rem;}
+/* Memory */
+.mem-stats{display:flex;gap:1rem;font-size:.7rem;color:rgba(255,255,255,.32);margin-bottom:.9rem;}
+.mem-stats strong{color:var(--gold-lt);}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;}
+.mem-card{aspect-ratio:1;border-radius:10px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .45s ease;}
+.mem-card.flipped,.mem-card.matched{transform:rotateY(180deg);}
+.mem-card.matched .mem-back{background:rgba(74,222,128,.12);border-color:#4ade80;}
+.mem-front,.mem-back{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.mem-front{background:linear-gradient(135deg,var(--rose),#7a1040);font-size:1.5rem;}
+.mem-back{background:#000;border:2px solid rgba(201,149,76,.28);transform:rotateY(180deg);overflow:hidden;}
+.mem-back img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;}
+/* Word Search */
+.ws-words{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem;}
+.ws-word{font-size:.63rem;padding:.25rem .6rem;border:1px solid rgba(255,255,255,.12);border-radius:20px;color:rgba(255,255,255,.42);}
+.ws-word.found{background:rgba(74,222,128,.08);border-color:#4ade80;color:#4ade80;text-decoration:line-through;}
+.ws-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;user-select:none;-webkit-user-select:none;touch-action:none;}
+.ws-cell{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:clamp(.6rem,2.6vw,.8rem);font-weight:500;color:rgba(255,255,255,.58);cursor:pointer;border:1px solid transparent;transition:all .1s;}
+.ws-cell.sel{background:rgba(181,50,90,.32);border-color:var(--rose-lt);color:#fff;}
+.ws-cell.found{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.45);color:#4ade80;}
+/* Spinner */
+.spinner-wrap{position:relative;width:180px;margin:0 auto 1rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;}
+.spinner-pin{font-size:1.2rem;color:var(--gold);}
+.spin-result{text-align:center;padding:.9rem;background:rgba(255,255,255,.04);border-radius:14px;border:1px solid rgba(255,255,255,.07);min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:.4rem;}
+.spin-emoji{font-size:2rem;display:block;}
+.spin-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--gold-lt);margin-top:.3rem;}
+/* VTM */
+.vtm-stmt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,4vw,1.5rem);color:#fff;line-height:1.55;margin:1.1rem 0;padding:1rem 1.2rem;background:rgba(255,255,255,.04);border-radius:14px;border:1px solid rgba(255,255,255,.07);}
+.vtm-options{display:flex;gap:.7rem;margin-top:1rem;}
+.vtm-btn{flex:1;padding:.85rem;border-radius:13px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid;cursor:pointer;transition:all .22s;font-family:inherit;font-weight:400;}
+.vtm-btn.verdade{border-color:#4ade80;color:#4ade80;background:rgba(74,222,128,.05);}
+.vtm-btn.mito{border-color:#f87171;color:#f87171;background:rgba(248,113,113,.05);}
+.vtm-btn.disabled{pointer-events:none;opacity:.4;}
+.vtm-feedback{margin-top:.9rem;padding:.85rem 1rem;border-radius:12px;font-size:.82rem;line-height:1.75;color:#fff;}
+.vtm-feedback.right{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);}
+.vtm-feedback.wrong{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);}
+#vtm-result{display:none;text-align:center;padding:1rem 0;}
+/* Love Cards */
+.love-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.love-card{aspect-ratio:2/3;cursor:pointer;perspective:800px;}
+.love-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+.love-card.flipped .love-inner{transform:rotateY(180deg);}
+.love-front,.love-back{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.love-front{background:linear-gradient(135deg,var(--rose),#7a1040);font-size:1.8rem;border:1px solid rgba(201,149,76,.18);}
+.love-back{background:rgba(255,255,255,.04);border:1px solid rgba(201,149,76,.28);transform:rotateY(180deg);flex-direction:column;gap:.4rem;padding:.6rem .5rem;text-align:center;}
+.love-back-emoji{font-size:1.4rem;}
+.love-back-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.7rem;color:rgba(255,255,255,.8);line-height:1.45;}
+
+/* ── FINAL ── */
+.final-photo-bg{position:absolute;inset:0;background-size:cover;background-position:center top;filter:brightness(.2) saturate(.4);}
+.final-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(181,50,90,.28) 0%,var(--dark) 80%);}
+.final-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;}
+.final-big{font-family:'Great Vibes',cursive;font-size:clamp(3.5rem,18vw,9rem);color:#fff;line-height:1;text-shadow:0 4px 40px rgba(181,50,90,.5);}
+.final-mid{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,5vw,1.7rem);color:rgba(255,255,255,.48);margin:.8rem 0;}
+.final-mozin{font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,12vw,5.5rem);color:var(--gold-lt);margin-top:.4rem;}
+.final-ring{font-size:2.5rem;margin-top:1.5rem;animation:ringPulse 1.8s infinite;}
+@keyframes ringPulse{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.2) rotate(5deg)}}
+.final-tap{margin-top:2rem;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.18);animation:pulse 2s infinite;}
+
+/* utils */
+.section-tag{font-size:.6rem;letter-spacing:.48em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.8rem;}
+.section-h{font-family:'Great Vibes',cursive;font-size:clamp(2.2rem,8vw,3.8rem);color:#fff;margin-bottom:.3rem;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:none}
+
+/* ════════════ DESKTOP ════════════ */
+@media(min-width:600px){
+  /* Chapter strip slides */
+  .ch-part{flex:0 0 64%;height:64%;}
+  .strip-part{flex:0 0 36%;height:36%;}
+  .ch-part .ch{padding:1.8rem 6vw;}
+  .ch-part .dw span{font-size:clamp(1.4rem,3.8vw,2.6rem);}
+  .ch-part .ch-frame-wrap{flex:0 0 clamp(120px,32%,175px);}
+  /* Solo chapter */
+  .slide-solo .ch{padding:4rem max(2rem,calc(50vw - 520px));gap:3rem;}
+  .slide-solo .ch-frame-wrap{flex:0 0 clamp(180px,38%,280px);}
+  .slide-solo .dw span{font-size:clamp(2.2rem,5.5vw,4.5rem);}
+  .slide-solo .ch-meta-text{font-size:.9rem;}
+  /* Stats: 4 cols */
+  .stats-grid{grid-template-columns:repeat(4,1fr);}
+  /* Gallery: 3 cols */
+  .gallery-masonry{column-count:3;column-gap:8px;}
+  .gal-item{margin-bottom:8px;}
+  /* Strip */
+  .strip-track{padding:0 4vw;}
+  .strip-header{padding-left:4vw;}
+  .strip-card{flex:0 0 min(200px,24vw);}
+}
+/* ── STRIP CAROUSEL (desktop) ── */
+.strip-carousel-wrap{display:none;}
+@media(min-width:900px){
+  /* chapter+strip side by side */
+  .ch-slide{flex-direction:row;}
+  .ch-part{flex:0 0 60%;width:60%;height:100%;}
+  .strip-part{flex:0 0 40%;width:40%;height:100%;flex-direction:column;justify-content:flex-start;padding:.8rem 1rem .8rem 0;overflow:hidden;}
+  .strip-section{height:100%;display:flex;flex-direction:column;padding:0;}
+  .strip-header{padding:0 0 .45rem;font-size:.52rem;}
+  /* hide mobile strip on desktop */
+  .strip-track{display:none!important;}
+  .strip-dots{display:none;}
+  /* carousel */
+  .strip-section{height:100%;display:flex;flex-direction:column;}
+  .strip-header{padding:.6rem 0 .5rem;flex-shrink:0;}
+  .strip-carousel-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;padding-bottom:.5rem;}
+  .strip-car-img{width:clamp(150px,16vw,260px);aspect-ratio:3/4;flex-shrink:0;position:relative;border-radius:14px;overflow:hidden;border:2px solid rgba(201,149,76,.28);box-shadow:0 8px 36px rgba(0,0,0,.6);cursor:pointer;}
+  .strip-car-img img{width:100%;height:100%;object-fit:cover;transition:opacity .18s ease;}
+  .strip-car-ctrl{display:flex;align-items:center;gap:.75rem;flex-shrink:0;}
+  .sc-arr{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:1.25rem;line-height:1;font-family:'Cormorant Garamond',serif;}
+  .sc-arr:hover{background:rgba(181,50,90,.45);border-color:var(--rose);}
+  .sc-count{font-size:.55rem;letter-spacing:.2em;color:rgba(255,255,255,.26);min-width:36px;text-align:center;}
+  /* chapter */
+  .ch-part .ch{padding:2.5rem max(2rem,4vw);height:100%;min-height:100%;}
+  .ch-part .dw span{font-size:clamp(1.8rem,2.8vw,3rem);}
+  .ch-part .ch-frame-wrap{flex:0 0 clamp(160px,35%,240px);}
+  /* gallery 4 cols */
+  .gallery-masonry{column-count:4;}
+  /* wider content areas */
+  .games-inner{padding:3rem max(3rem,calc(50vw - 520px)) 5rem;}
+  .carta-inner{padding:4rem max(3rem,calc(50vw - 420px)) 5rem;}
+  .quiz-inner{padding:3rem max(3rem,calc(50vw - 440px)) 4rem;}
+  .stats-inner{padding:3rem max(3rem,calc(50vw - 360px));}
+  .cd-n{font-size:3.8rem;}
+  .cd-box{min-width:96px;padding:1.5rem 1.3rem;}
+  #dots{display:flex!important;}
+}
+@media(min-width:1200px){
+  .ch-part .dw span{font-size:clamp(2rem,2.5vw,3.4rem);}
+  .gallery-masonry{column-count:5;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"><svg viewBox="0 0 24 24" fill="#e05080"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 3.199 3.397 1 6.5 1c1.824 0 3.109.884 4.041 2.011C11.388 1.884 12.677 1 14.5 1c3.103 0 5.5 2.199 5.5 5.191 0 4.105-5.37 8.863-11 14.402z"/></svg></div>
+<div id="progress"></div>
+<div id="hearts-canvas"></div>
+<nav id="dots"></nav>
+<div id="toast"></div>
+
+<div id="reveal-modal">
+  <div class="rm-card">
+    <span class="rm-emoji" id="rm-emoji">💌</span>
+    <div class="rm-text" id="rm-text"></div>
+    <button class="rm-close" id="rm-close">Fechar ✕</button>
+  </div>
+</div>
+
+<div id="egg-popup">
+  <div class="egg-card">
+    <span class="egg-emoji">🌟</span>
+    <p class="egg-title">Encontrou!</p>
+    <p class="egg-text">Você encontrou o segredinho escondido. 🎉<br/><br/>Meses planejando cada detalhe dessa página, só pra você sorrir. Porque você merece isso tudo e muito mais, Mozin. 💕</p>
+    <button class="egg-close" onclick="document.getElementById('egg-popup').classList.remove('open')">Fechar ❤️</button>
+  </div>
+</div>
+
+<!-- CAPA -->
+<div id="capa">
+  <div class="capa-photo"></div>
+  <div class="capa-grain"></div>
+  <div class="capa-content">
+    <p class="capa-label">Uma história de amor</p>
+    <h1 class="capa-title" id="capa-title">
+      Ester
+      <span class="capa-amp">&amp;</span>
+      Vinícius
+    </h1>
+    <p class="capa-date">16 · Janeiro · 2027</p>
+    <button class="capa-btn" id="capa-btn">Abrir nossa história ❤️</button>
+  </div>
+  <p class="capa-hint">toque para começar</p>
+  <p class="capa-egg-hint">psst... toque no título 5x 🤫</p>
+</div>
+
+<!-- STAGE -->
+<div id="stage">
+
+<!-- SLIDE 0: CH0 + STRIP0 -->
+<div class="slide ch-slide" id="s-ch0">
+  <div class="ch-part">
+    <section class="ch" id="ch0" data-chapter="0">
+      <div class="ch-text">
+        <div class="dw"><span>ela me achava</span></div>
+        <div class="dw"><span class="gold">um cria.</span></div>
+        <div class="dw"><span>mas eu já sabia</span></div>
+        <div class="dw"><span class="rose">que era ela.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">como tudo começou</p>
+          <p class="ch-meta-text">Ninguém escolhe onde vai se encontrar. Mas aquele acampamento não foi coincidência nenhuma.</p>
+          <button class="tap-reveal" data-target="rv0"><span class="tr-icon">💌</span> ler essa parte</button>
+          <div class="reveal-box" id="rv0"><p>Ela me achava um cria. Olhava com aquela cara de "esse aí não" — e eu ficava enxergando ela de longe, guardando aquilo no peito sem saber ainda dar nome.</p><p>Depois do acampamento, continuei aparecendo. Não de forma forçada, não de forma desesperada. Fui chegando de mansinho, com paciência, com um chocolate na mão certa hora, com gentileza nos momentos que importavam.</p><p>Ela até gostava de um amigo meu naquele tempo. E mesmo assim não saí do campo. Porque o que eu sentia por ela era maior do que qualquer orgulho.</p><p>Alguma coisa foi mudando. Aos poucos, ela começou a me ver diferente. E quando percebi que ela também tinha me guardado no coração, soube que aquela história ia longe.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/primeiras-fotos/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">📸 primeiras fotos juntos</p>
+      <div class="strip-track" id="strip0">
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">o começo de tudo ✨</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">ainda tímidos</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">fingindo que era normal 🌸</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f04.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">mas não era</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f05.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">já era especial</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f06.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">aquele olhar 💕</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f07.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">cada vez mais perto</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f08.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">guardando no coração</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/primeiras-fotos/f09.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">antes de tudo virar 🌺</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd0"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 1: CH1 -->
+<div class="slide slide-solo" id="s-ch1">
+  <section class="ch" id="ch1" data-chapter="1">
+    <div class="ch-text">
+      <div class="dw"><span>ela me recusou.</span></div>
+      <div class="dw"><span class="gold">várias vezes.</span></div>
+      <div class="dw"><span>até que</span></div>
+      <div class="dw"><span class="rose">ela escolheu.</span></div>
+      <div class="ch-meta">
+        <p class="ch-meta-tag">14 de julho de 2022</p>
+        <p class="ch-meta-text">Eu deixei na mão dela. E quando ela foi, foi porque quis — sem eu ter pedido nada.</p>
+        <button class="tap-reveal" data-target="rv1"><span class="tr-icon">💋</span> o que aconteceu ali</button>
+        <div class="reveal-box" id="rv1"><p>Ela me recusou várias vezes. E eu fui entendendo que forçar jamais seria o caminho. O que eu sentia por ela era maior do que qualquer urgência.</p><p>Um dia falei, com calma: "se um dia você quiser me beijar, pode." E deixei assim. Sem pressão, sem expectativa declarada.</p><p>Foi na EBF. O ensaio tinha acabado, o salão esvaziando aos poucos. A gente foi beber água.</p><p>Ela me olhou de um jeito diferente.</p><p>E me beijou.</p><p>14 de julho de 2022. Ela não precisou de nenhum convite formal. Ela escolheu — e isso foi a coisa mais bonita que alguém já fez por mim.</p></div>
+      </div>
+    </div>
+    <div class="ch-frame-wrap">
+      <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+      <div class="ch-frame"><img src="fotos-capitulos/primeiro-beijo/f01.jpeg" alt=""/></div>
+    </div>
+  </section>
+</div>
+
+<!-- SLIDE 2: CH2 -->
+<div class="slide slide-solo" id="s-ch2">
+  <section class="ch" id="ch2" data-chapter="2">
+    <div class="ch-text">
+      <div class="dw"><span>um ano e seis meses</span></div>
+      <div class="dw"><span class="gold">esperando.</span></div>
+      <div class="dw"><span>valeu cada</span></div>
+      <div class="dw"><span class="rose">segundo.</span></div>
+      <div class="ch-meta">
+        <p class="ch-meta-tag">o pedido de namoro — 08/09/2023</p>
+        <p class="ch-meta-text">Quem ama sabe esperar. E ela valia cada segundo desse tempo todo.</p>
+        <button class="tap-reveal" data-target="rv2"><span class="tr-icon">💍</span> o que esse tempo foi</button>
+        <div class="reveal-box" id="rv2"><p>Um ano e seis meses entre o beijo e o namoro oficial. Um lugar estranho, bonito e às vezes difícil de habitar — mais que amigos, menos que namorados.</p><p>Meu sogro foi firme. Pediu que a gente esperasse, que se preparasse, que tratasse aquilo com seriedade. E eu entendi que ele tinha razão.</p><p>Nesse tempo eu me batizei. Lemos três livros sobre relacionamento juntos. Oramos, conversamos de verdade, nos conhecemos sem a pressa de precisar ser alguma coisa.</p><p>E quando finalmente chegou o dia — os pais dela chamaram os meus para uma conversa longa, séria, cheia de peso bom — eu fiz o pedido.</p><p>Quase esqueci de entregar a aliança. Quase.</p><p>08 de setembro de 2023. Daquele dia em diante, tudo foi oficial — e cada dia de espera tinha valido.</p></div>
+      </div>
+    </div>
+    <div class="ch-frame-wrap">
+      <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+      <div class="ch-frame"><img src="fotos-capitulos/namoro/f01.jpeg" alt=""/></div>
+    </div>
+  </section>
+</div>
+
+<!-- SLIDE 3: CH3 + STRIP1 -->
+<div class="slide ch-slide" id="s-ch3">
+  <div class="ch-part">
+    <section class="ch" id="ch3" data-chapter="3">
+      <div class="ch-text">
+        <div class="dw"><span>fomos em</span></div>
+        <div class="dw"><span class="gold">último.</span></div>
+        <div class="dw"><span class="rose">juntos.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">a corrida dos bombeiros</p>
+          <p class="ch-meta-text">Treinamos com muita fé. Chegamos em último com ainda mais risada. E eu não trocaria esse dia por um pódio nenhum.</p>
+          <button class="tap-reveal" data-target="rv3"><span class="tr-icon">🏃</span> como foi aquilo</button>
+          <div class="reveal-box" id="rv3"><p>Poucos meses de namoro e já tínhamos um plano grandioso: a Corrida dos Bombeiros. Treinamos três semanas achando que íamos arrasar.</p><p>Chegamos lá cheios de confiança. Saímos em último.</p><p>A Ester passou mal no meio do caminho. E eu fiquei do lado — passo a passo, no ritmo dela, até o final. Naquela época eu poderia ter terminado bem se fosse sozinho. Mas isso não passou pela minha cabeça nem por um segundo.</p><p>Chegamos juntos. Em último. Com muito mais risada do que medalha.</p><p>Foi nesse dia que entendi, de um jeito concreto, como vai ser o resto da vida: sempre ao lado dela. Até o último passo — seja qual for.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/corrida/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🏃 corrida dos bombeiros</p>
+      <div class="strip-track" id="strip1">
+        <div class="strip-card"><img src="fotos-capitulos/corrida/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">prontos pra arrasar</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/corrida/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">juntos no caminho</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/corrida/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">chegamos! em último 😂</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd1"><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: CH4 + STRIP2 -->
+<div class="slide ch-slide" id="s-ch4">
+  <div class="ch-part">
+    <section class="ch" id="ch4" data-chapter="4">
+      <div class="ch-text">
+        <div class="dw"><span>sempre um</span></div>
+        <div class="dw"><span class="gold">cineminha,</span></div>
+        <div class="dw"><span>sempre eu</span></div>
+        <div class="dw"><span class="rose">e ela.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">nosso programa favorito</p>
+          <p class="ch-meta-text">O filme pouco importa. O que importa é a sala escura, o pipoca na mão e ela do meu lado.</p>
+          <button class="tap-reveal" data-target="rv4"><span class="tr-icon">🎬</span> sobre o cinema</button>
+          <div class="reveal-box" id="rv4"><p>Desde que namoramos, o cinema virou coisa nossa. Não importa o que tiver passando. Não importa se o filme é bom ou ruim. O que importa é estar lá com ela, no escuro, dividindo aquele momento que é só nosso.</p><p>Cada vez que sento do lado dela numa sala de cinema, fico imaginando como vai ser na nossa casinha. Os dois no sofá, filme passando, ela de pertinho — e o mundo lá fora sem muita importância.</p><p>Simples assim. E já é tudo.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/cinema/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🎬 filminhos com ela</p>
+      <div class="strip-track" id="strip2">
+        <div class="strip-card"><img src="fotos-capitulos/cinema/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">nossa sessão 🎬</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/cinema/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">o melhor programa 💕</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/cinema/f04.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">sempre voltamos</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd2"><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: CH5 + STRIP3 -->
+<div class="slide ch-slide" id="s-ch5">
+  <div class="ch-part">
+    <section class="ch" id="ch5" data-chapter="5">
+      <div class="ch-text">
+        <div class="dw"><span>a gente sempre</span></div>
+        <div class="dw"><span class="gold">combinou.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">bem arrumados, combinando</p>
+          <p class="ch-meta-text">Não é só roupa que combina. É o jeito de ser, de rir, de olhar pro mundo.</p>
+          <button class="tap-reveal" data-target="rv5"><span class="tr-icon">👗</span> o que cada foto me faz pensar</button>
+          <div class="reveal-box" id="rv5"><p>A gente sempre combinou — não só nas roupas, mas no jeito de ser. Mas tem algo especial que acontece quando a gente se arruma junto. Roupa de gala, combinando, ela linda demais. Eu olho pra ela e fico sem palavras.</p><p>Cada foto nossa assim me leva direto pro altar. No dia em que ela vai aparecer de branco e eu vou estar lá tentando segurar as lágrimas na frente de todo mundo.</p><p>Já sei que vou falhar nessa parte. E não me arrependo um segundo.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/chiques/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">✨ combinando do jeito certo</p>
+      <div class="strip-track" id="strip3">
+        <div class="strip-card"><img src="fotos-capitulos/chiques/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">combinando ✨</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/chiques/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">estilo de gala</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/chiques/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">ela me deixa sem fala</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/chiques/f04.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">perfeitos assim</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/chiques/f05.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">só nós dois 💕</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/chiques/f06.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">imaginando o altar</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd3"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: CH6 + STRIP4 -->
+<div class="slide ch-slide" id="s-ch6">
+  <div class="ch-part">
+    <section class="ch" id="ch6" data-chapter="6">
+      <div class="ch-text">
+        <div class="dw"><span>nossa primeira</span></div>
+        <div class="dw"><span class="gold">viagem juntos.</span></div>
+        <div class="dw"><span>o mundo ficou</span></div>
+        <div class="dw"><span class="rose">mais bonito.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">Campos do Jordão</p>
+          <p class="ch-meta-text">Frio, família, lugares lindos — e eu percebendo que não consigo mais imaginar viagem nenhuma sem ela do meu lado.</p>
+          <button class="tap-reveal" data-target="rv6"><span class="tr-icon">🏔️</span> essa viagem</button>
+          <div class="reveal-box" id="rv6"><p>Nossa primeira viagem juntos. Campos do Jordão, com meus pais, cheio de lugares lindos e muito frio.</p><p>Tiramos as fotos mais lindas que a gente tem até hoje. Eu um pouquinho gordinho, ela perfeita como sempre.</p><p>Mas mais do que qualquer paisagem, essa viagem me mostrou algo que não consigo mais ignorar: não consigo viajar sem ela. Não é o lugar. É quem está do meu lado que faz tudo valer.</p><p>Fico pensando na gente daqui a uns anos, viajando com nossa família, ou só nós dois perdidos por aí. E quando a gente tiver velhinho, com álbum cheio de fotos de cada canto do mundo que exploramos juntos.</p><p>O mundo é mais bonito quando ela está junto. Ponto.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/campos/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🏔️ Campos do Jordão</p>
+      <div class="strip-track" id="strip4">
+        <div class="strip-card"><img src="fotos-capitulos/campos/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">primeira viagem 🌿</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">com a família</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">frio de rachar ❄️</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f04.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">fotos eternas</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f05.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">ela sempre perfeita</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f06.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">lugares lindos</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f07.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">memórias guardadas</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f08.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">só nós dois</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f09.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">o mundo ficou maior</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/campos/f10.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">mais bonito com ela 💕</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd4"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: CH7 + STRIP5 -->
+<div class="slide ch-slide" id="s-ch7">
+  <div class="ch-part">
+    <section class="ch" id="ch7" data-chapter="7">
+      <div class="ch-text">
+        <div class="dw"><span>primeira vez</span></div>
+        <div class="dw"><span class="gold">no mar.</span></div>
+        <div class="dw"><span>ela desesperada,</span></div>
+        <div class="dw"><span class="rose">eu nunca tão feliz.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">Ubatuba</p>
+          <p class="ch-meta-text">Um sofá no meio do mar, adrenalina, cusparada na cara — e eu carregando ela nadando até a praia. Porque é isso que faço.</p>
+          <button class="tap-reveal" data-target="rv7"><span class="tr-icon">🌊</span> a aventura toda</button>
+          <div class="reveal-box" id="rv7"><p>Ubatuba. Primeira vez na praia juntos. E que estreia.</p><p>Tinha um sofá no meio do mar, arrastado por uma lancha em alta velocidade. Olhei pra ela e disse que ia ser incrível. Ela topou — por dentro apavorada, mas topou. E isso já diz tudo sobre ela.</p><p>Segurei ela várias vezes pra não voar. Cuspi sem querer na cara dela em pleno mar. A gente gritava, ria e se desesperava ao mesmo tempo — foi caótico e perfeito.</p><p>Na hora de voltar, lembrei que ela não sabia nadar. Então fiz o que tinha que fazer: carreguei ela nadando até a praia. Simples assim. Eu cuido dela. Sempre vou cuidar.</p><p>Mas Ubatuba não foi só adrenalina. Foi churros na beira da praia, caminhadas, músicas, momentos que ficaram gravados de um jeito que nenhuma foto consegue capturar por inteiro.</p><p>A praia é linda. Mas ela deixou tudo mais bonito.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/ubatuba/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🌊 Ubatuba</p>
+      <div class="strip-track" id="strip5">
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">chegando 🌊</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">o sofá no mar</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">ela desesperada 😂</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f04.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">adrenalina pura</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f05.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">eu cuidei dela</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f06.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">churros depois</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f07.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">caminhada na praia</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f08.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">momentos gravados</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f09.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">ela tornou tudo lindo</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f10.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">nunca tão feliz</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f11.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">praia com ela 💕</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ubatuba/f12.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">sempre vou cuidar 🌺</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd5"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: CH8 + STRIP6 -->
+<div class="slide ch-slide" id="s-ch8">
+  <div class="ch-part">
+    <section class="ch" id="ch8" data-chapter="8">
+      <div class="ch-text">
+        <div class="dw"><span>dias simples</span></div>
+        <div class="dw"><span class="gold">que a gente</span></div>
+        <div class="dw"><span class="rose">fez especiais.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">nossas saidinhas</p>
+          <p class="ch-meta-text">Nada grandioso. Só nós dois num dia qualquer, transformando aquele dia em algo que não esquecemos.</p>
+          <button class="tap-reveal" data-target="rv8"><span class="tr-icon">🌸</span> esses dias</button>
+          <div class="reveal-box" id="rv8"><p>Quando o pai dela saía em missões pelos Gideões, a gente aproveitava aquela janela de liberdade.</p><p>Passeios, conversas, risadas, nada que cabia em Instagram — só o tipo de memória que fica em você de verdade.</p><p>Nada grandioso. Só eu e ela, num dia qualquer, fazendo desse dia exatamente o que ele precisava ser.</p><p>Às vezes é exatamente isso que mais fica na memória.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/passeios/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🌸 dias diferentes</p>
+      <div class="strip-track" id="strip6">
+        <div class="strip-card"><img src="fotos-capitulos/passeios/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">só nós dois 🌸</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/passeios/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">cada dia especial</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd6"><div class="sd on"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: CH9 + STRIP7 -->
+<div class="slide ch-slide" id="s-ch9">
+  <div class="ch-part">
+    <section class="ch" id="ch9" data-chapter="9">
+      <div class="ch-text">
+        <div class="dw"><span>a IBV chegou</span></div>
+        <div class="dw"><span class="gold">como uma virada.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">nossa nova família</p>
+          <p class="ch-meta-text">Deixamos a frieza espiritual para trás e encontramos um lugar de ferver de verdade — e é lá que vamos nos casar.</p>
+          <button class="tap-reveal" data-target="rv9"><span class="tr-icon">🙏</span> o que a IBV representa</button>
+          <div class="reveal-box" id="rv9"><p>A IBV chegou como uma virada real nas nossas vidas.</p><p>Deixamos para trás a frieza espiritual, as memórias pesadas de outro lugar, e encontramos uma igreja onde dá vontade de ferver por Cristo de verdade.</p><p>Foi lá que a gente buscou junto — família, propósito, fé, um ao outro. Com Cristo no centro de tudo. Porque sem Ele, nada do que a gente construiu teria acontecido do jeito que aconteceu.</p><p>Ganhamos amigos que apontam sempre para o melhor amigo que existe. Muitos deles vão estar ao nosso lado como padrinhos no dia mais importante das nossas vidas.</p><p>E é na IBV que vamos nos casar. O lugar onde tudo faz sentido.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/ibv/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🙏 nossa IBV</p>
+      <div class="strip-track" id="strip7">
+        <div class="strip-card"><img src="fotos-capitulos/ibv/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">nossa casa 🙏</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/ibv/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">onde tudo faz sentido</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd7"><div class="sd on"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: CH10 + STRIP8 -->
+<div class="slide ch-slide" id="s-ch10">
+  <div class="ch-part">
+    <section class="ch" id="ch10" data-chapter="10">
+      <div class="ch-text">
+        <div class="dw"><span>dois palhaços</span></div>
+        <div class="dw"><span class="gold">juntos,</span></div>
+        <div class="dw"><span class="rose">sempre.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">nossas palhaçadas</p>
+          <p class="ch-meta-text">Ela passa skincare na minha cara, testa maquiagem em mim sem pedir licença — e isso é cuidado. É ela sendo ela.</p>
+          <button class="tap-reveal" data-target="rv10"><span class="tr-icon">😂</span> sobre nossas palhaçadas</button>
+          <div class="reveal-box" id="rv10"><p>A gente é assim. Dois palhaços juntos — e não trocaria isso por nada.</p><p>Ela passa skincare na minha cara. Corta minha unha. Passa creme no meu pé. Testa maquiagem em mim sem nem pedir permissão.</p><p>Parece bobagem, mas não é. É cuidado real. É ela me cuidando do jeito dela, com aquela leveza que só ela tem. É carinho em formato de risada.</p><p>Nossas risadas juntos são uma das coisas que mais me fazem feliz nessa vida. E mostra que a vida ao lado dela nunca vai ser sem graça — jamais.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/palhacadas/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">😂 palhaçadas eternas</p>
+      <div class="strip-track" id="strip8">
+        <div class="strip-card"><img src="fotos-capitulos/palhacadas/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">dois palhaços 😂</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/palhacadas/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">risadas que ficam</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/palhacadas/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">leve demais 💕</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/palhacadas/aa.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">clássico 😄</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd8"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: CH11 + STRIP9 -->
+<div class="slide ch-slide" id="s-ch11">
+  <div class="ch-part">
+    <section class="ch" id="ch11" data-chapter="11">
+      <div class="ch-text">
+        <div class="dw"><span>com 19 anos,</span></div>
+        <div class="dw"><span class="gold">um passo</span></div>
+        <div class="dw"><span class="rose">de fé.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">nosso lar</p>
+          <p class="ch-meta-text">Deus abriu uma porta enquanto eu ainda era estagiário. E eu entrei com tudo — porque queria construir um lar com ela.</p>
+          <button class="tap-reveal" data-target="rv11"><span class="tr-icon">🏠</span> nossa casinha</button>
+          <div class="reveal-box" id="rv11"><p>Com 19 anos recebi uma proposta de comprar um apartamento. Ainda era estagiário, salário pequeno, mas algo dentro de mim disse que não podia deixar passar. Hoje sei que não era instinto. Era Deus abrindo uma porta.</p><p>Fui efetivado com 19 anos ainda. O salário melhorou. Chamei a Ester pra ver o apartamento — só pra ver, sem compromisso. A gente viu. E eu soube que era viável.</p><p>Meus pais foram fundamentais na entrada e nos primeiros meses. Depois o salário subiu, ela conseguiu um bom emprego, e começamos a pagar juntos. Deus foi honrando cada passo de fé, um por um.</p><p>Nossa casinha. Nosso lar. Construído aos poucos, do jeito certo, com as mãos Dele sobre tudo.</p><p><em>"Se o Senhor não edificar a casa, em vão trabalham os que a edificam." — Salmos 127:1</em></p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/apartamento/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">🏠 nosso apartamento</p>
+      <div class="strip-track" id="strip9">
+        <div class="strip-card"><img src="fotos-capitulos/apartamento/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">nossa casinha 🏠</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/apartamento/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">construindo o lar</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/apartamento/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">fé em cada tijolo</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd9"><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: CH12 + STRIP10 -->
+<div class="slide ch-slide" id="s-ch12">
+  <div class="ch-part">
+    <section class="ch" id="ch12" data-chapter="12">
+      <div class="ch-text">
+        <div class="dw"><span>e então</span></div>
+        <div class="dw"><span class="gold">ela</span></div>
+        <div class="dw"><span class="rose">disse sim.</span></div>
+        <div class="ch-meta">
+          <p class="ch-meta-tag">19 de julho de 2025</p>
+          <p class="ch-meta-text">Churrasco, família reunida, uma oração — e o momento mais esperado de toda a minha vida.</p>
+          <button class="tap-reveal" data-target="rv12"><span class="tr-icon">💍</span> aquele dia</button>
+          <div class="reveal-box" id="rv12"><p>No dia anterior já estava acontecendo. Cortando tudo para o churrasco, preparando cada detalhe, sentindo que o dia seguinte ia ser diferente de todos os outros da vida.</p><p>19 de julho de 2025. Acordamos cedo, a família foi chegando aos poucos. Comemos muito, abraçamos os parentes, vimos as duas famílias juntas num mesmo lugar — porque casamento nunca é só dois. É a junção de tudo que formou cada um.</p><p>Fizemos uma oração juntos. E chegou aquele momento. Aquele suspiro de quem sabe o que está prestes a acontecer.</p><p>O pedido.</p><p>Ela disse sim.</p><p>E quando ela disse sim, soube que cada espera, cada passo de fé, cada risada em último lugar, cada chocolate na porta da Igreja — tudo aquilo tinha valido.</p><p>16 de janeiro de 2027 nunca esteve tão perto.</p></div>
+        </div>
+      </div>
+      <div class="ch-frame-wrap">
+        <span class="frame-corner-tr">✦</span><span class="frame-corner-bl">✦</span>
+        <div class="ch-frame"><img src="fotos-capitulos/noivado/f01.jpeg" alt=""/></div>
+      </div>
+    </section>
+  </div>
+  <div class="strip-part">
+    <div class="strip-section">
+      <p class="strip-header">💍 o noivado</p>
+      <div class="strip-track" id="strip10">
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f01.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">o dia do sim 💍</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f02.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">família reunida</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f03.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">o momento</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f04.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">ela disse sim!</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f05.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">celebrando 🎊</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f06.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">noivos pra sempre</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f07.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">feliz demais 💕</span></div></div>
+        <div class="strip-card"><img src="fotos-capitulos/noivado/f08.jpeg" loading="lazy" alt=""/><div class="sc-overlay"><span class="sc-label">16/01/2027 vem aí</span></div></div>
+      </div>
+      <div class="strip-dots" id="sd10"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: STATS -->
+<div class="slide" id="s-stats">
+  <div class="stats-inner">
+    <p class="section-tag">nosso amor em números</p>
+    <h2 class="section-h">Nosso Amor</h2>
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-num" id="st-dias">—</div><div class="stat-lbl">dias juntos</div></div>
+      <div class="stat-item"><div class="stat-num">2</div><div class="stat-lbl">viagens juntos</div></div>
+      <div class="stat-item"><div class="stat-num">1</div><div class="stat-lbl">aliança pra sempre</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-lbl">amor por você</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 14: COUNTDOWN -->
+<div class="slide" id="s-countdown">
+  <div class="cd-inner">
+    <h2 class="cd-title">Faltam para o nosso dia…</h2>
+    <p class="cd-sub">16 · Janeiro · 2027</p>
+    <div class="cd-grid">
+      <div class="cd-box"><div class="cd-n" id="cd-d">--</div><div class="cd-l">Dias</div></div>
+      <div class="cd-box"><div class="cd-n" id="cd-h">--</div><div class="cd-l">Horas</div></div>
+      <div class="cd-box"><div class="cd-n" id="cd-m">--</div><div class="cd-l">Min</div></div>
+      <div class="cd-box"><div class="cd-n" id="cd-s">--</div><div class="cd-l">Seg</div></div>
+    </div>
+    <p class="cd-date">16 de Janeiro de 2027</p>
+    <p class="cd-church">IBV Varginha · Minas Gerais</p>
+  </div>
+</div>
+
+<!-- SLIDE 15: GALERIA -->
+<div class="slide v-scroll" id="s-galeria">
+  <div class="gal-inner">
+    <div class="gal-top">
+      <p class="section-tag">todas as nossas memórias</p>
+      <h2 class="section-h">Nossa Galeria</h2>
+      <p style="font-size:.72rem;color:rgba(255,255,255,.25);margin-top:.3rem">toque para ampliar 💕</p>
+    </div>
+    <div class="gallery-masonry" id="gallery-grid"></div>
+  </div>
+</div>
+
+<!-- SLIDE 16: CARTA -->
+<div class="slide v-scroll" id="s-carta">
+  <div class="carta-inner">
+    <p class="carta-deco">💌</p>
+    <h2 class="carta-title">Para a Ester</h2>
+    <div class="carta-card">
+      <p class="carta-greeting">Minha Ester,</p>
+
+      <p class="carta-p">Você me achava um cria.</p>
+
+      <p class="carta-p">Eu sei. Lembro do seu olhar naquele acampamento, aquela expressão de "esse aí não." E eu ficava te enxergando de longe, guardando aquilo no peito sem saber ainda dar nome ao que era.</p>
+
+      <p class="carta-p">Mas eu já sabia. Desde aquele primeiro momento, já sabia que você era diferente de tudo que eu tinha visto antes.</p>
+
+      <p class="carta-p">Fui chegando do jeito certo. Com calma, com paciência, com um chocolate na hora certa e muita gentileza nos momentos que importavam. Você até gostava de um amigo meu naquele tempo. Fiquei do campo mesmo assim. Porque o que eu sentia era maior do que qualquer orgulho.</p>
+
+      <p class="carta-p">Esperamos um ano e seis meses. Seu pai foi firme, e ele teve razão. Aquele tempo nos ensinou a nos amar sem precisar de nada em troca. Me ensinou que <strong>você vale muito mais do que qualquer pressa</strong>.</p>
+
+      <p class="carta-p">Em 14 de julho de 2022, você foi buscar água, me olhou diferente, e me beijou. Sem eu pedir nada. Você escolheu. E isso foi a coisa mais bonita que alguém já fez por mim.</p>
+
+      <p class="carta-p">Desde então: corrida em último lugar com muito orgulho, cinema toda semana, Campos do Jordão com minha família, você desesperada num sofá no meio do mar em Ubatuba enquanto eu te carregava nadando até a praia. Palhaçadas, skincare na minha cara, risadas que não se explicam.</p>
+
+      <p class="carta-p">Com 19 anos dei um passo de fé e comprei um apartamento sendo ainda estagiário. Mas a verdade é que eu queria construir um lar com você. E Deus foi honrando cada detalhe desse caminho.</p>
+
+      <p class="carta-p">Em 19 de julho de 2025, num churrasco de família, fiz o pedido. E quando você disse sim, soube que tudo tinha valido. Cada espera, cada passo de fé, cada chocolate na porta da Igreja.</p>
+
+      <p class="carta-p">Em <strong>16 de janeiro de 2027</strong>, vou estar no altar da IBV tentando não chorar na frente de todo mundo.</p>
+
+      <p class="carta-p">Já sei que vou falhar nessa parte. E não vou me arrepender nem um segundo.</p>
+
+      <p class="carta-p">Fiz essa página para você. Para que qualquer dia que abrir, saiba o quanto é amada — e o quanto cada capítulo dessa história, mesmo os mais difíceis, eu não trocaria por nada. Porque tudo me trouxe até você.</p>
+
+      <p class="carta-p"><em>E você, Ester, é o melhor lugar onde eu já cheguei.</em></p>
+
+      <p class="carta-sign">Seu Vinícius, pra sempre. 🤍</p>
+      <p class="carta-hearts">💕 💗 💕</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: QUIZ -->
+<div class="slide v-scroll" id="s-quiz">
+  <div class="quiz-inner">
+    <div class="quiz-header">
+      <p class="quiz-tag">hora da verdade</p>
+      <h2 class="quiz-title">Você me conhece bem?</h2>
+      <p class="quiz-sub">20 perguntas sobre a nossa história<br/>Acerte mais de 70% e ganhe um prêmio especial 😘</p>
+    </div>
+    <div id="quiz-body">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="q-prog"></div></div>
+        <p class="quiz-progress-label" id="q-prog-label">0 / 20</p>
+      </div>
+      <div class="quiz-card" id="quiz-card">
+        <span class="quiz-q-emoji" id="q-emoji">❓</span>
+        <p class="quiz-q-num" id="q-num">Pergunta 1 de 20</p>
+        <p class="quiz-q-text" id="q-text">...</p>
+        <div class="quiz-options" id="q-opts"></div>
+      </div>
+    </div>
+    <div id="quiz-result">
+      <span class="result-emoji" id="r-emoji">🏆</span>
+      <h3 class="result-title" id="r-title">Arrasou!</h3>
+      <p class="result-score" id="r-score"></p>
+      <p class="result-msg" id="r-msg"></p>
+      <span class="result-kiss" id="r-kiss">💋</span><br/>
+      <button class="quiz-restart-btn" onclick="restartQuiz()">Jogar de novo 🔄</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 18: GAMES -->
+<div class="slide v-scroll" id="s-games">
+  <div class="games-inner">
+    <div class="games-header">
+      <p class="section-tag">hora de brincar</p>
+      <h2 class="section-h">5 Joguinhos</h2>
+      <p style="font-size:.7rem;color:rgba(255,255,255,.25);margin-top:.3rem">5 joguinhos pra você se divertir 🎮</p>
+      <div class="game-tabs">
+        <button class="gtab active" onclick="switchGame(0)">Memória</button>
+        <button class="gtab" onclick="switchGame(1)">Caça-palavras</button>
+        <button class="gtab" onclick="switchGame(2)">Roleta</button>
+        <button class="gtab" onclick="switchGame(3)">V ou M</button>
+        <button class="gtab" onclick="switchGame(4)">Cartas</button>
+      </div>
+    </div>
+    <div class="game-panel gp-show" id="gp-0">
+      <div class="game-block">
+        <p class="game-tag">jogo 1</p>
+        <h3 class="game-title">Jogo da Memória</h3>
+        <p class="game-sub">encontre os 8 pares da nossa história 💕</p>
+        <div class="mem-stats"><span>Tentativas <strong id="mem-tries">0</strong></span><span>Pares <strong id="mem-pairs">0</strong>/8</span></div>
+        <div class="mem-grid" id="mem-grid"></div>
+        <div class="game-msg" id="mem-msg"></div>
+        <button class="game-btn" onclick="initMemory()">Jogar de novo 🔄</button>
+      </div>
+    </div>
+    <div class="game-panel" id="gp-1">
+      <div class="game-block">
+        <p class="game-tag">jogo 2</p>
+        <h3 class="game-title">Caça-Palavras</h3>
+        <p class="game-sub">arraste para encontrar as palavras escondidas 🔍</p>
+        <div class="ws-words" id="ws-words"></div>
+        <div class="ws-grid" id="ws-grid"></div>
+        <div class="game-msg" id="ws-msg"></div>
+      </div>
+    </div>
+    <div class="game-panel" id="gp-2">
+      <div class="game-block">
+        <p class="game-tag">jogo 3</p>
+        <h3 class="game-title">Roleta do Amor</h3>
+        <p class="game-sub">gire e veja o que você ganhou hoje 💘</p>
+        <div class="spinner-wrap">
+          <canvas id="spin-canvas" width="180" height="180" style="border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 20px rgba(201,149,76,.25);display:block;"></canvas>
+          <div class="spinner-pin">▼</div>
+        </div>
+        <button class="game-btn" id="spin-btn" onclick="spinLove()">Girar a roleta 💕</button>
+        <div class="spin-result" id="spin-result"><span class="spin-emoji">🎡</span><span class="spin-text">toque para girar!</span></div>
+      </div>
+    </div>
+    <div class="game-panel" id="gp-3">
+      <div class="game-block">
+        <p class="game-tag">jogo 4</p>
+        <h3 class="game-title">Verdade ou Mito</h3>
+        <p class="game-sub">você sabe distinguir? 🤔</p>
+        <div id="vtm-body">
+          <p class="quiz-progress-label" id="vtm-prog-lbl" style="text-align:left;margin-bottom:.5rem;">0 / 10</p>
+          <div class="vtm-stmt" id="vtm-stmt">carregando...</div>
+          <div class="vtm-options">
+            <button class="vtm-btn verdade" onclick="answerVTM(true)">✓ Verdade</button>
+            <button class="vtm-btn mito" onclick="answerVTM(false)">✗ Mito</button>
+          </div>
+          <div class="vtm-feedback" id="vtm-feedback" style="display:none;"></div>
+        </div>
+        <div id="vtm-result">
+          <span class="result-emoji" id="vtm-r-emoji">🏆</span>
+          <h3 style="font-family:'Great Vibes',cursive;font-size:2.5rem;color:#fff;margin:.5rem 0;" id="vtm-r-title"></h3>
+          <p class="result-score" id="vtm-r-score"></p>
+          <button class="quiz-restart-btn" style="margin-top:1rem;" onclick="restartVTM()">Jogar de novo 🔄</button>
+        </div>
+      </div>
+    </div>
+    <div class="game-panel" id="gp-4">
+      <div class="game-block">
+        <p class="game-tag">jogo 5</p>
+        <h3 class="game-title">Cartas de Amor</h3>
+        <p class="game-sub">toque para revelar cada mensagem 💕</p>
+        <div class="love-grid" id="love-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 19: FINAL -->
+<div class="slide" id="s-final">
+  <div class="final-photo-bg" style="background-image:url('fotos-capitulos/noivado/f01.jpeg')"></div>
+  <div class="final-veil"></div>
+  <div class="final-content">
+    <p class="final-big">Te amo</p>
+    <p class="final-mid">hoje, amanhã e sempre</p>
+    <p class="final-mozin">Mozin 🤍</p>
+    <div class="final-ring">💍</div>
+    <p class="final-tap">toque duas vezes em qualquer lugar ❤️</p>
+  </div>
+</div>
+
+</div><!-- /stage -->
+
+<div id="lb">
+  <button id="lb-close">✕</button>
+  <button class="lb-nav" id="lb-prev">‹</button>
+  <img id="lb-img" src="" alt=""/>
+  <button class="lb-nav" id="lb-next">›</button>
+  <div id="lb-ctr"></div>
+</div>
+
+<script>
+/* ── STAGE ── */
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('#stage .slide')];
+let activeIdx = 0;
+
+stage.addEventListener('wheel', (e) => {
+  const sl = slides[activeIdx];
+  if (sl && sl.classList.contains('v-scroll')) {
+    const atBot = sl.scrollTop + sl.clientHeight >= sl.scrollHeight - 12;
+    const atTop = sl.scrollTop <= 12;
+    if ((e.deltaY > 0 && !atBot) || (e.deltaY < 0 && !atTop)) return;
+  }
+  e.preventDefault();
+  stage.scrollBy({ left: e.deltaY * 1.3, behavior: 'auto' });
+}, { passive: false });
+
+let scrollRaf;
+stage.addEventListener('scroll', () => {
+  cancelAnimationFrame(scrollRaf);
+  scrollRaf = requestAnimationFrame(() => {
+    const idx = Math.round(stage.scrollLeft / window.innerWidth);
+    if (idx !== activeIdx && idx >= 0 && idx < slides.length) {
+      activeIdx = idx;
+      updateDots(idx);
+      updateProgress(idx);
+      activateSlide(slides[idx]);
+    }
+  });
+}, { passive: true });
+
+function goToSlide(i) { stage.scrollTo({ left: i * window.innerWidth, behavior: 'smooth' }); }
+function updateDots(i) { document.querySelectorAll('#dots .dot').forEach((d,j) => d.classList.toggle('active', j===i)); }
+function updateProgress(i) { document.getElementById('progress').style.width = (slides.length>1 ? i/(slides.length-1)*100 : 0)+'%'; }
+
+function activateSlide(slide) {
+  if (!slide) return;
+  slide.querySelectorAll('.dw span').forEach((s,i) => { s.classList.remove('show'); setTimeout(()=>s.classList.add('show'), 150+i*190); });
+  slide.querySelectorAll('.ch').forEach(ch => ch.classList.add('in-view'));
+  slide.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  if (slide.id === 's-stats') startDiasCount();
+}
+
+function buildDots() {
+  const nav = document.getElementById('dots');
+  const lbl = ['Início','1º Beijo','Namoro','Corrida','Cinema','Chiques','Campos','Ubatuba','Passeios','IBV','Palhaç.','Apê','Noivado','Números','Contagem','Galeria','Carta','Quiz','Jogos','Final'];
+  slides.forEach((_,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot'+(i===0?' active':'');
+    btn.title = lbl[i]||'';
+    btn.addEventListener('click', ()=>goToSlide(i));
+    nav.appendChild(btn);
+  });
+}
+
+/* ── CAPA ── */
+document.getElementById('capa-btn').addEventListener('click', openApp);
+document.getElementById('capa').addEventListener('click', function(e){ if(e.target===this) openApp(); });
+function openApp() {
+  document.getElementById('capa').classList.add('hide');
+  setTimeout(()=>{ document.getElementById('capa').style.display='none'; }, 950);
+  triggerBurst(window.innerWidth/2, window.innerHeight/2, 14);
+  activateSlide(slides[0]);
+}
+let eggTaps=0,eggTimer;
+document.getElementById('capa-title').addEventListener('click',()=>{
+  eggTaps++; clearTimeout(eggTimer);
+  if(eggTaps>=5){ eggTaps=0; document.getElementById('egg-popup').classList.add('open'); triggerBurst(window.innerWidth/2,window.innerHeight/2,16); launchConfetti(); }
+  else { showToast(eggTaps+'/5 🤫'); eggTimer=setTimeout(()=>{eggTaps=0;},2000); }
+});
+
+/* ── QUIZ ── */
+const quizData = [
+  {emoji:'😏',q:'O que a Ester achava do Vinícius quando ele se interessou por ela?',opts:['Era apaixonada','Achava ele chato','Achava que era um cria','Eram amigos de infância'],correct:2},
+  {emoji:'🍫',q:'O que o Vinícius entregou pra Ester na Igreja que mudou tudo?',opts:['Um bilhetinho','Uma rosa','Um chocolate','Um versículo bíblico'],correct:2},
+  {emoji:'⛺',q:'Onde Vinícius e Ester se viram pela primeira vez?',opts:['Na escola','Numa festa','Num acampamento da Igreja','No trabalho'],correct:2},
+  {emoji:'💋',q:'Onde foi o primeiro beijo do casal?',opts:['Num café','Na EBF','No acampamento','Na praça'],correct:1},
+  {emoji:'📅',q:'Qual a data do primeiro beijo?',opts:['14/07/2021','08/09/2022','14/07/2022','19/07/2022'],correct:2},
+  {emoji:'💌',q:'Quem se declarou primeiro?',opts:['A Ester','Os dois ao mesmo tempo','O Vinícius','Um amigo ajudou'],correct:2},
+  {emoji:'⏳',q:'Quanto tempo ficaram como "mais que amigos" antes do namoro oficial?',opts:['6 meses','1 ano','1 ano e 6 meses','2 anos'],correct:2},
+  {emoji:'📚',q:'Quantos livros de relacionamento leram antes de namorar?',opts:['1','2','3','4'],correct:2},
+  {emoji:'💑',q:'Qual a data do pedido de namoro oficial?',opts:['14/07/2023','08/09/2023','19/07/2023','01/09/2023'],correct:1},
+  {emoji:'🏃',q:'Em que corrida participaram juntos?',opts:['Corrida da Cidade','Corrida dos Bombeiros','Maratona de Varginha','Corrida da Igreja'],correct:1},
+  {emoji:'🏅',q:'Em que posição chegaram na Corrida dos Bombeiros?',opts:['Primeiro','No meio','Em último','Desistiram no meio'],correct:2},
+  {emoji:'🏔️',q:'Qual foi a primeira viagem do casal?',opts:['Ubatuba','Rio de Janeiro','Campos do Jordão','Gramado'],correct:2},
+  {emoji:'👨‍👩‍👧',q:'Com quem foram em Campos do Jordão?',opts:['Sozinhos','Com os pais da Ester','Com os pais do Vinícius','Com amigos'],correct:2},
+  {emoji:'🏊',q:'O que o Vinícius fez quando a Ester não sabia nadar em Ubatuba?',opts:['Chamou salva-vidas','Esperou na praia','Carregou ela nadando até a praia','Ficou na lancha'],correct:2},
+  {emoji:'🎡',q:'O que aconteceu no sofá da lancha em Ubatuba?',opts:['Foi tranquilo','Ela ficou desesperada mas teve coragem','Ela caiu na água','Vinícius caiu'],correct:1},
+  {emoji:'🙏',q:'Qual é a nova Igreja do casal?',opts:['Igreja Batista','IBV Varginha','Igreja Presbiteriana','Igreja do acampamento'],correct:1},
+  {emoji:'🏠',q:'Com quantos anos o Vinícius comprou o apartamento?',opts:['18 anos','19 anos','20 anos','21 anos'],correct:1},
+  {emoji:'🔑',q:'Quando será entregue o apartamento do casal?',opts:['Janeiro de 2026','Final de maio / junho de 2026','Dezembro de 2025','Março de 2027'],correct:1},
+  {emoji:'💍',q:'Qual a data do noivado?',opts:['14/07/2025','08/09/2025','19/07/2025','16/01/2025'],correct:2},
+  {emoji:'💒',q:'Qual a data e local do casamento?',opts:['16/01/2027 na Igreja Batista','16/01/2027 na IBV Varginha','16/03/2027 na IBV','20/01/2027 na IBV'],correct:1},
+];
+let qIndex=0,score=0,answered=false;
+const letters=['A','B','C','D'];
+function renderQuestion(){
+  const q=quizData[qIndex];
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-num').textContent='Pergunta '+(qIndex+1)+' de '+quizData.length;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-prog').style.width=(qIndex/quizData.length*100)+'%';
+  document.getElementById('q-prog-label').textContent=qIndex+' / '+quizData.length;
+  answered=false;
+  const opts=document.getElementById('q-opts');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.innerHTML='<span class="opt-letter">'+letters[i]+'</span>'+opt;
+    btn.addEventListener('click',()=>answerQuestion(i,btn));
+    opts.appendChild(btn);
+  });
+  const card=document.getElementById('quiz-card');
+  card.style.animation='none'; card.offsetHeight; card.style.animation='qCardIn .4s ease both';
+}
+function answerQuestion(chosen,btn){
+  if(answered)return; answered=true;
+  const correct=quizData[qIndex].correct;
+  document.querySelectorAll('.quiz-opt').forEach((b,i)=>{ b.classList.add('disabled'); if(i===correct) b.classList.add('correct'); });
+  if(chosen===correct){ score++; btn.classList.add('correct'); triggerBurst(btn.getBoundingClientRect().left+btn.offsetWidth/2,btn.getBoundingClientRect().top+btn.offsetHeight/2,6); showToast('Correto! 🎉'); if(navigator.vibrate) navigator.vibrate([30,20,30]); }
+  else { btn.classList.add('wrong'); showToast('Errou! 😅'); if(navigator.vibrate) navigator.vibrate(80); }
+  setTimeout(()=>{ qIndex++; if(qIndex<quizData.length) renderQuestion(); else showResult(); },1400);
+}
+function showResult(){
+  document.getElementById('quiz-body').style.display='none';
+  document.getElementById('quiz-result').style.display='block';
+  document.getElementById('q-prog').style.width='100%';
+  document.getElementById('q-prog-label').textContent=quizData.length+' / '+quizData.length;
+  const pct=score/quizData.length;
+  if(pct>=0.7){
+    document.getElementById('r-emoji').textContent='🏆';
+    document.getElementById('r-title').textContent='Arrasou, Mozin!';
+    document.getElementById('r-title').style.color='var(--gold-lt)';
+    document.getElementById('r-score').textContent=score+' de '+quizData.length+' acertos ('+Math.round(pct*100)+'%)';
+    document.getElementById('r-msg').textContent='Prova que me conhece sim! Sabia que você ia arrasar. Vim cobrar o prêmio…';
+    document.getElementById('r-kiss').textContent='💋';
+    setTimeout(()=>launchConfetti(),300); setTimeout(()=>launchConfetti(),700);
+  } else {
+    document.getElementById('r-emoji').textContent='😂';
+    document.getElementById('r-title').textContent='Reprovada!';
+    document.getElementById('r-title').style.color='var(--rose-lt)';
+    document.getElementById('r-score').textContent=score+' de '+quizData.length+' acertos ('+Math.round(pct*100)+'%)';
+    document.getElementById('r-msg').textContent='Reprovada! Mas pode vir buscar o beijo mesmo assim — porque eu te amo independente de qualquer nota. 💕';
+    document.getElementById('r-kiss').textContent='😘';
+    triggerBurst(window.innerWidth/2,window.innerHeight/2,8);
+  }
+}
+function restartQuiz(){ qIndex=0;score=0;answered=false; document.getElementById('quiz-result').style.display='none'; document.getElementById('quiz-body').style.display='block'; renderQuestion(); }
+
+/* ── GALERIA ── */
+const galleryPhotos=[
+  // primeiras-fotos
+  'fotos-capitulos/primeiras-fotos/f01.jpeg','fotos-capitulos/primeiras-fotos/f02.jpeg','fotos-capitulos/primeiras-fotos/f03.jpeg','fotos-capitulos/primeiras-fotos/f04.jpeg','fotos-capitulos/primeiras-fotos/f05.jpeg','fotos-capitulos/primeiras-fotos/f06.jpeg','fotos-capitulos/primeiras-fotos/f07.jpeg','fotos-capitulos/primeiras-fotos/f08.jpeg','fotos-capitulos/primeiras-fotos/f09.jpeg',
+  // primeiro-beijo, namoro
+  'fotos-capitulos/primeiro-beijo/f01.jpeg','fotos-capitulos/namoro/f01.jpeg',
+  // corrida
+  'fotos-capitulos/corrida/f01.jpeg','fotos-capitulos/corrida/f02.jpeg','fotos-capitulos/corrida/f03.jpeg',
+  // cinema (f02 não existe)
+  'fotos-capitulos/cinema/f01.jpeg','fotos-capitulos/cinema/f03.jpeg','fotos-capitulos/cinema/f04.jpeg',
+  // chiques
+  'fotos-capitulos/chiques/f01.jpeg','fotos-capitulos/chiques/f02.jpeg','fotos-capitulos/chiques/f03.jpeg','fotos-capitulos/chiques/f04.jpeg','fotos-capitulos/chiques/f05.jpeg','fotos-capitulos/chiques/f06.jpeg',
+  // campos
+  'fotos-capitulos/campos/f01.jpeg','fotos-capitulos/campos/f02.jpeg','fotos-capitulos/campos/f03.jpeg','fotos-capitulos/campos/f04.jpeg','fotos-capitulos/campos/f05.jpeg','fotos-capitulos/campos/f06.jpeg','fotos-capitulos/campos/f07.jpeg','fotos-capitulos/campos/f08.jpeg','fotos-capitulos/campos/f09.jpeg','fotos-capitulos/campos/f10.jpeg',
+  // ubatuba
+  'fotos-capitulos/ubatuba/f01.jpeg','fotos-capitulos/ubatuba/f02.jpeg','fotos-capitulos/ubatuba/f03.jpeg','fotos-capitulos/ubatuba/f04.jpeg','fotos-capitulos/ubatuba/f05.jpeg','fotos-capitulos/ubatuba/f06.jpeg','fotos-capitulos/ubatuba/f07.jpeg','fotos-capitulos/ubatuba/f08.jpeg','fotos-capitulos/ubatuba/f09.jpeg','fotos-capitulos/ubatuba/f10.jpeg','fotos-capitulos/ubatuba/f11.jpeg','fotos-capitulos/ubatuba/f12.jpeg',
+  // passeios, ibv
+  'fotos-capitulos/passeios/f01.jpeg','fotos-capitulos/passeios/f02.jpeg','fotos-capitulos/ibv/f01.jpeg','fotos-capitulos/ibv/f02.jpeg',
+  // palhacadas
+  'fotos-capitulos/palhacadas/f01.jpeg','fotos-capitulos/palhacadas/f02.jpeg','fotos-capitulos/palhacadas/f03.jpeg','fotos-capitulos/palhacadas/aa.jpeg',
+  // apartamento
+  'fotos-capitulos/apartamento/f01.jpeg','fotos-capitulos/apartamento/f02.jpeg','fotos-capitulos/apartamento/f03.jpeg',
+  // noivado
+  'fotos-capitulos/noivado/f01.jpeg','fotos-capitulos/noivado/f02.jpeg','fotos-capitulos/noivado/f03.jpeg','fotos-capitulos/noivado/f04.jpeg','fotos-capitulos/noivado/f05.jpeg','fotos-capitulos/noivado/f06.jpeg','fotos-capitulos/noivado/f07.jpeg','fotos-capitulos/noivado/f08.jpeg',
+  // galeria
+  'fotos-capitulos/galeria/f01.jpeg','fotos-capitulos/galeria/f02.jpeg','fotos-capitulos/galeria/f03.jpeg','fotos-capitulos/galeria/f04.jpeg','fotos-capitulos/galeria/f05.jpeg','fotos-capitulos/galeria/f06.jpeg','fotos-capitulos/galeria/f07.jpeg','fotos-capitulos/galeria/f08.jpeg','fotos-capitulos/galeria/f09.jpeg','fotos-capitulos/galeria/f10.jpeg','fotos-capitulos/galeria/f11.jpeg','fotos-capitulos/galeria/f12.jpeg','fotos-capitulos/galeria/f13.jpeg','fotos-capitulos/galeria/f14.jpeg','fotos-capitulos/galeria/f15.jpeg','fotos-capitulos/galeria/f16.jpeg','fotos-capitulos/galeria/f17.jpeg','fotos-capitulos/galeria/f18.jpeg','fotos-capitulos/galeria/f19.jpeg','fotos-capitulos/galeria/f20.jpeg','fotos-capitulos/galeria/f21.jpeg','fotos-capitulos/galeria/f22.jpeg','fotos-capitulos/galeria/f23.jpeg','fotos-capitulos/galeria/f24.jpeg','fotos-capitulos/galeria/f25.jpeg','fotos-capitulos/galeria/f26.jpeg','fotos-capitulos/galeria/f27.jpeg','fotos-capitulos/galeria/f28.jpeg','fotos-capitulos/galeria/f29.jpeg'
+];
+const grid=document.getElementById('gallery-grid');
+galleryPhotos.forEach((src,i)=>{ const item=document.createElement('div'); item.className='gal-item'; item.innerHTML='<img src="'+src+'" loading="lazy" alt="Foto '+(i+1)+'"/><div class="gal-overlay"></div>'; item.addEventListener('click',()=>openLightboxGallery(i)); grid.appendChild(item); });
+
+/* ── LIGHTBOX ── */
+let lbMode='gallery',lbCurrent=0,lbTouchStartX=0;
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCtr=document.getElementById('lb-ctr');
+function openLightboxGallery(i){ lbMode='gallery'; lbCurrent=i; lbImg.src=galleryPhotos[i]; lbCtr.textContent=(i+1)+' / '+galleryPhotos.length; document.getElementById('lb-prev').style.display=''; document.getElementById('lb-next').style.display=''; lb.classList.add('open'); }
+function openLightboxSingle(src){ lbMode='single'; lbImg.src=src; lbCtr.textContent=''; document.getElementById('lb-prev').style.display='none'; document.getElementById('lb-next').style.display='none'; lb.classList.add('open'); }
+function closeLightbox(){ lb.classList.remove('open'); }
+function lbGo(d){ if(lbMode!=='gallery')return; lbCurrent=(lbCurrent+d+galleryPhotos.length)%galleryPhotos.length; lbImg.style.animation='none'; lbImg.offsetHeight; lbImg.style.animation=''; lbImg.src=galleryPhotos[lbCurrent]; lbCtr.textContent=(lbCurrent+1)+' / '+galleryPhotos.length; }
+document.getElementById('lb-close').onclick=closeLightbox;
+document.getElementById('lb-prev').onclick=()=>lbGo(-1);
+document.getElementById('lb-next').onclick=()=>lbGo(1);
+lb.addEventListener('click',e=>{ if(e.target===lb) closeLightbox(); });
+lb.addEventListener('touchstart',e=>{ lbTouchStartX=e.touches[0].clientX; },{passive:true});
+lb.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-lbTouchStartX; if(Math.abs(dx)>50) lbGo(dx<0?1:-1); },{passive:true});
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return; if(e.key==='Escape') closeLightbox(); if(e.key==='ArrowLeft') lbGo(-1); if(e.key==='ArrowRight') lbGo(1); });
+
+/* ── STRIPS ── */
+function bindStrip(trackId,dotsId){
+  const track=document.getElementById(trackId),dotsEl=document.getElementById(dotsId);
+  if(!track||!dotsEl)return;
+  const dotEls=dotsEl.querySelectorAll('.sd');
+  track.addEventListener('scroll',()=>{ const cw=track.querySelector('.strip-card')?.offsetWidth||200; const idx=Math.round(track.scrollLeft/(cw+8)); dotEls.forEach((d,i)=>d.classList.toggle('on',i===Math.min(idx,dotEls.length-1))); },{passive:true});
+  track.querySelectorAll('.strip-card').forEach(card=>{ card.addEventListener('click',()=>openLightboxSingle(card.querySelector('img').src)); });
+}
+for(let i=0;i<=10;i++) bindStrip('strip'+i,'sd'+i);
+
+/* ── REVEAL MODAL ── */
+const revealModal=document.getElementById('reveal-modal');
+document.querySelectorAll('.tap-reveal').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const box=document.getElementById(btn.dataset.target);
+    document.getElementById('rm-emoji').textContent=btn.querySelector('.tr-icon').textContent;
+    document.getElementById('rm-text').innerHTML=box.innerHTML;
+    revealModal.classList.add('open');
+    triggerBurst(btn.getBoundingClientRect().left+btn.offsetWidth/2,btn.getBoundingClientRect().top+12,4);
+  });
+});
+document.getElementById('rm-close').addEventListener('click',()=>revealModal.classList.remove('open'));
+revealModal.addEventListener('click',e=>{ if(e.target===revealModal) revealModal.classList.remove('open'); });
+
+/* ── COUNTDOWN ── */
+function tick(){ const diff=new Date('2027-01-16T10:00:00')-new Date(); if(diff<=0){ ['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='🎉'); return; } document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0'); document.getElementById('cd-h').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0'); document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0'); document.getElementById('cd-s').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0'); }
+tick(); setInterval(tick,1000);
+
+/* ── DIAS JUNTOS ── */
+function startDiasCount(){ const el=document.getElementById('st-dias'); if(!el||el.dataset.counted)return; el.dataset.counted='1'; const total=Math.floor((new Date()-new Date('2023-09-08'))/86400000); let c=0; const step=Math.ceil(total/60); const iv=setInterval(()=>{ c=Math.min(c+step,total); el.textContent=c.toLocaleString('pt-BR'); if(c>=total)clearInterval(iv); },22); }
+
+/* ── GAMES ── */
+function switchGame(i){ document.querySelectorAll('.game-panel').forEach((p,j)=>p.classList.toggle('gp-show',j===i)); document.querySelectorAll('.gtab').forEach((t,j)=>t.classList.toggle('active',j===i)); }
+
+/* ── MEMÓRIA ── */
+const memPhotos=['fotos-capitulos/primeiras-fotos/f01.jpeg','fotos-capitulos/corrida/f01.jpeg','fotos-capitulos/cinema/f01.jpeg','fotos-capitulos/chiques/f01.jpeg','fotos-capitulos/campos/f01.jpeg','fotos-capitulos/ubatuba/f01.jpeg','fotos-capitulos/palhacadas/f01.jpeg','fotos-capitulos/noivado/f01.jpeg'];
+let memFlipped=[],memMatched=0,memTries=0,memLocked=false;
+function initMemory(){ const g=document.getElementById('mem-grid'); g.innerHTML=''; memFlipped=[];memMatched=0;memTries=0;memLocked=false; document.getElementById('mem-tries').textContent='0'; document.getElementById('mem-pairs').textContent='0'; document.getElementById('mem-msg').textContent=''; const cards=[...memPhotos,...memPhotos].map((src,i)=>({src,id:i})).sort(()=>Math.random()-.5); cards.forEach(card=>{ const el=document.createElement('div'); el.className='mem-card'; el.dataset.src=card.src; el.innerHTML='<div class="mem-front">💕</div><div class="mem-back"><img src="'+card.src+'" alt="" loading="lazy"/></div>'; el.addEventListener('click',()=>memFlip(el)); g.appendChild(el); }); }
+function memFlip(el){ if(memLocked||el.classList.contains('flipped')||el.classList.contains('matched'))return; el.classList.add('flipped'); memFlipped.push(el); if(memFlipped.length===2){ memLocked=true; memTries++; document.getElementById('mem-tries').textContent=memTries; const[a,b]=memFlipped; if(a.dataset.src===b.dataset.src){ a.classList.add('matched');b.classList.add('matched'); memMatched++; document.getElementById('mem-pairs').textContent=memMatched; memFlipped=[];memLocked=false; if(navigator.vibrate)navigator.vibrate([30,10,30]); triggerBurst(b.getBoundingClientRect().left+b.offsetWidth/2,b.getBoundingClientRect().top+b.offsetHeight/2,5); if(memMatched===8){document.getElementById('mem-msg').textContent='Zerou! 🏆 Reconheceu todas as fotos! 💕';launchConfetti();} } else { setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');memFlipped=[];memLocked=false;},1000); } } }
+
+/* ── CAÇA-PALAVRAS ── */
+const wsWordList=['ESTER','VINICIUS','MOZIN','AMOR','BEIJO','NOIVOS','SIM','IBV'];
+const wsPositions={ESTER:[{r:0,c:0},{r:0,c:1},{r:0,c:2},{r:0,c:3},{r:0,c:4}],VINICIUS:[{r:2,c:0},{r:2,c:1},{r:2,c:2},{r:2,c:3},{r:2,c:4},{r:2,c:5},{r:2,c:6},{r:2,c:7}],MOZIN:[{r:4,c:3},{r:4,c:4},{r:4,c:5},{r:4,c:6},{r:4,c:7}],AMOR:[{r:6,c:0},{r:6,c:1},{r:6,c:2},{r:6,c:3}],BEIJO:[{r:8,c:2},{r:8,c:3},{r:8,c:4},{r:8,c:5},{r:8,c:6}],NOIVOS:[{r:5,c:4},{r:5,c:5},{r:5,c:6},{r:5,c:7},{r:5,c:8},{r:5,c:9}],SIM:[{r:1,c:1},{r:1,c:2},{r:1,c:3}],IBV:[{r:3,c:7},{r:3,c:8},{r:3,c:9}]};
+function buildWsGrid(){ const g=Array(10).fill(null).map(()=>Array(10).fill('')); const a='ABCDEFGHIJKLMNOPRSTUVXZ'; Object.entries(wsPositions).forEach(([w,cells])=>cells.forEach((c,i)=>{g[c.r][c.c]=w[i];})); for(let r=0;r<10;r++) for(let c=0;c<10;c++) if(!g[r][c]) g[r][c]=a[Math.floor(Math.random()*a.length)]; return g; }
+let wsGrid_data=buildWsGrid(),wsFound=new Set(),wsSel=[],wsSelStart=null,wsIsSelecting=false;
+function initWordSearch(){ wsGrid_data=buildWsGrid();wsFound=new Set();wsSel=[]; const wl=document.getElementById('ws-words'); wl.innerHTML=''; wsWordList.forEach(w=>{const s=document.createElement('span');s.className='ws-word';s.textContent=w;s.id='wsw-'+w;wl.appendChild(s);}); const gEl=document.getElementById('ws-grid'); gEl.innerHTML=''; for(let r=0;r<10;r++) for(let c=0;c<10;c++){const cell=document.createElement('div');cell.className='ws-cell';cell.textContent=wsGrid_data[r][c];cell.dataset.r=r;cell.dataset.c=c;gEl.appendChild(cell);} document.getElementById('ws-msg').textContent=''; bindWsEvents(); }
+function bindWsEvents(){ const gEl=document.getElementById('ws-grid'),cells=gEl.querySelectorAll('.ws-cell'); function cellAt(r,c){return gEl.querySelector('[data-r="'+r+'"][data-c="'+c+'"]');} function clearSel(){cells.forEach(c=>{if(!c.classList.contains('found'))c.classList.remove('sel');});wsSel=[];} function getLine(r0,c0,r1,c1){const dr=Math.sign(r1-r0),dc=Math.sign(c1-c0),len=Math.max(Math.abs(r1-r0),Math.abs(c1-c0))+1;return Array.from({length:len},(_,i)=>({r:r0+dr*i,c:c0+dc*i}));} function checkWord(sc){const str=sc.map(({r,c})=>wsGrid_data[r][c]).join(''),rev=str.split('').reverse().join(''),m=wsWordList.find(w=>w===str||w===rev);if(m&&!wsFound.has(m)){wsFound.add(m);sc.forEach(({r,c})=>cellAt(r,c)?.classList.add('found'));document.getElementById('wsw-'+m)?.classList.add('found');if(navigator.vibrate)navigator.vibrate([30,10,30]);triggerBurst(window.innerWidth/2,window.innerHeight*.4,6);if(wsFound.size===wsWordList.length){document.getElementById('ws-msg').textContent='Achou todas! 🎉 Você é demais, Mozin!';launchConfetti();}return true;}return false;} gEl.addEventListener('touchstart',e=>{const t=e.touches[0],el=document.elementFromPoint(t.clientX,t.clientY);if(!el?.classList.contains('ws-cell'))return;wsIsSelecting=true;wsSelStart={r:+el.dataset.r,c:+el.dataset.c};clearSel();el.classList.add('sel');wsSel=[{r:+el.dataset.r,c:+el.dataset.c}];e.preventDefault();},{passive:false}); gEl.addEventListener('touchmove',e=>{if(!wsIsSelecting)return;const t=e.touches[0],el=document.elementFromPoint(t.clientX,t.clientY);if(!el?.classList.contains('ws-cell'))return;const r1=+el.dataset.r,c1=+el.dataset.c,line=getLine(wsSelStart.r,wsSelStart.c,r1,c1);clearSel();line.forEach(({r,c})=>{wsSel.push({r,c});const ce=cellAt(r,c);if(ce&&!ce.classList.contains('found'))ce.classList.add('sel');});e.preventDefault();},{passive:false}); gEl.addEventListener('touchend',e=>{if(!wsIsSelecting)return;wsIsSelecting=false;if(!checkWord(wsSel))clearSel();},{passive:true}); let md=false; cells.forEach(cell=>{cell.addEventListener('mousedown',()=>{md=true;wsIsSelecting=true;wsSelStart={r:+cell.dataset.r,c:+cell.dataset.c};clearSel();cell.classList.add('sel');wsSel=[{r:+cell.dataset.r,c:+cell.dataset.c}];});cell.addEventListener('mousemove',()=>{if(!md||!wsIsSelecting)return;const r1=+cell.dataset.r,c1=+cell.dataset.c,line=getLine(wsSelStart.r,wsSelStart.c,r1,c1);clearSel();line.forEach(({r,c})=>{wsSel.push({r,c});const ce=cellAt(r,c);if(ce&&!ce.classList.contains('found'))ce.classList.add('sel');});});cell.addEventListener('mouseup',()=>{md=false;wsIsSelecting=false;if(!checkWord(wsSel))clearSel();});}); }
+
+/* ── ROLETA ── */
+const spinPrizes=[{e:'😘',t:'Ganhou um beijo na testa!'},{e:'💋',t:'Ganhou um beijo!'},{e:'🤗',t:'Ganhou um abraço de 10 segundos!'},{e:'🎁',t:'Ganhou um presente misterioso!'},{e:'🎬',t:'Você escolhe o filme hoje!'},{e:'👨‍🍳',t:'Vou cozinhar pra você o que quiser!'},{e:'🍔',t:'Ganhou um lanche!'},{e:'💐',t:'LENDÁRIO: Ganhou um buquê! 🏆'},{e:'🍫',t:'Ganhou um chocolate!'},{e:'😘',t:'Ganhou um beijo na testa!'},{e:'🤗',t:'Ganhou um abraço de 10 segundos!'},{e:'🎬',t:'Você escolhe o filme hoje!'},{e:'💋',t:'Ganhou um beijo!'},{e:'🍫',t:'Ganhou um chocolate!'},{e:'🎁',t:'Ganhou um presente misterioso!'},{e:'👨‍🍳',t:'Vou cozinhar pra você o que quiser!'}];
+(function drawWheel(){ const canvas=document.getElementById('spin-canvas'); if(!canvas)return; const ctx=canvas.getContext('2d'),cx=90,cy=90,r=87; const colors=['#b5325a','#8e1a4a','#c9954c','#7a1040','#e05080','#6b3060','#d4824a','#9b2055','#a02050','#7a3040','#be7a3a','#602060','#c84070','#5a1838','#c0883a','#8a1848']; spinPrizes.forEach((p,i)=>{ const seg=spinPrizes.length,start=(i/seg)*Math.PI*2-Math.PI/2,end=((i+1)/seg)*Math.PI*2-Math.PI/2; ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate((start+end)/2);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='15px serif';ctx.fillText(p.e,r*.65,0);ctx.restore(); }); ctx.beginPath();ctx.arc(cx,cy,11,0,Math.PI*2);ctx.fillStyle='#1a0510';ctx.fill();ctx.strokeStyle='#c9954c';ctx.lineWidth=2;ctx.stroke(); })();
+let spinning=false,spinAngle=0;
+function spinLove(){ if(spinning)return; spinning=true; document.getElementById('spin-btn').disabled=true; const extra=Math.random()*360,spins=5+Math.floor(Math.random()*4),totalDeg=spins*360+extra,canvas=document.getElementById('spin-canvas');let start=null;const dur=3000;function easeOut(t){return 1-Math.pow(1-t,3);}function step(ts){if(!start)start=ts;const prog=Math.min((ts-start)/dur,1);canvas.style.transform='rotate('+(easeOut(prog)*totalDeg)+'deg)';if(prog<1){requestAnimationFrame(step);return;}spinning=false;spinAngle=(spinAngle+totalDeg)%360;document.getElementById('spin-btn').disabled=false;const segDeg=360/spinPrizes.length,norm=(360-(spinAngle%360)+270)%360,idx=Math.floor(norm/segDeg)%spinPrizes.length,prize=spinPrizes[idx];const sr=document.getElementById('spin-result');sr.querySelector('.spin-emoji').textContent=prize.e;sr.querySelector('.spin-text').textContent=prize.t;triggerBurst(window.innerWidth/2,window.innerHeight*.5,8);if(navigator.vibrate)navigator.vibrate([50,20,50]);}requestAnimationFrame(step); }
+
+/* ── VTM ── */
+const vtmData=[{q:'O Vinícius achou a Ester linda desde o primeiro momento no acampamento',answer:true,feedbackRight:'Correto! Ele já ficou de olho nela desde o primeiro segundo 😊',feedbackWrong:'Errou! Ele achava ela linda desde o começo — só ela que não gostava dele 😄'},{q:'A Ester gostou do Vinícius na primeira vez que o viu',answer:false,feedbackRight:'Correto! Ela achava ele um cria e nem dava bola 😂',feedbackWrong:'Errou! Ela achava ele um cria — mal queria saber 😄'},{q:'O primeiro beijo foi dentro de um café',answer:false,feedbackRight:'Correto! Foi na EBF! Depois de um ensaio, ela foi buscar água e o beijou 💋',feedbackWrong:'Errou! O beijo foi na EBF, não num café 💋'},{q:'O casal ficou 1 ano e 6 meses como "mais que amigos" antes de namorar',answer:true,feedbackRight:'Correto! O pai dela fez eles esperarem — e valeu cada segundo 💫',feedbackWrong:'Errou! Foram exatos 1 ano e 6 meses esperando 💫'},{q:'Na Corrida dos Bombeiros chegaram em primeiro lugar',answer:false,feedbackRight:'Correto! Chegaram em último — mas chegaram JUNTOS 😂',feedbackWrong:'Errou! Chegaram em ÚLTIMO! Mas juntos e com muita risada 😂'},{q:'A primeira viagem do casal foi para Campos do Jordão',answer:true,feedbackRight:'Correto! Com os pais do Vinícius, cheia de frio, amor e fotos lindas 🏔️',feedbackWrong:'Errou! Foi em Campos do Jordão, com a família dele 🏔️'},{q:'O Vinícius carregou a Ester nadando até a praia em Ubatuba',answer:true,feedbackRight:'Correto! É assim que ele cuida dela 🏊 Sempre vai cuidar!',feedbackWrong:'Errou! Sim, ele carregou ela nadando! É assim que cuida 💙'},{q:'O Vinícius tinha 21 anos quando comprou o apartamento',answer:false,feedbackRight:'Correto! Tinha apenas 19! Ainda estagiário, mas Deus abriu a porta 🏠',feedbackWrong:'Errou! Ele tinha 19 anos — jovem com muita fé 🏠'},{q:'O noivado foi em 19 de julho de 2025',answer:true,feedbackRight:'Correto! Churrasco em família, uma oração, e o sim mais esperado 💍',feedbackWrong:'Errou! O noivado foi em 19 de julho de 2025 💍'},{q:'O casamento vai ser na IBV em Varginha no dia 16 de janeiro de 2027',answer:true,feedbackRight:'Correto! IBV Varginha, 16 de janeiro de 2027. O dia mais lindo 🥹',feedbackWrong:'Errou! Vai ser na IBV Varginha! Dia 16 de janeiro de 2027 🥹'}];
+let vtmIndex=0,vtmScore=0;
+function renderVTM(){ if(vtmIndex>=vtmData.length){showVTMResult();return;} document.getElementById('vtm-prog-lbl').textContent=vtmIndex+' / '+vtmData.length; document.getElementById('vtm-stmt').textContent=vtmData[vtmIndex].q; document.getElementById('vtm-feedback').style.display='none'; document.querySelectorAll('.vtm-btn').forEach(b=>b.classList.remove('disabled')); }
+function answerVTM(isTrue){ const d=vtmData[vtmIndex],correct=(isTrue===d.answer); if(correct)vtmScore++; document.querySelectorAll('.vtm-btn').forEach(b=>b.classList.add('disabled')); const fb=document.getElementById('vtm-feedback'); fb.textContent=correct?d.feedbackRight:d.feedbackWrong; fb.className='vtm-feedback '+(correct?'right':'wrong'); fb.style.display='block'; if(correct)triggerBurst(window.innerWidth/2,window.innerHeight*.4,5); setTimeout(()=>{vtmIndex++;renderVTM();},1500); }
+function showVTMResult(){ document.getElementById('vtm-body').style.display='none'; document.getElementById('vtm-result').style.display='block'; const pct=vtmScore/vtmData.length; document.getElementById('vtm-r-emoji').textContent=pct>=0.7?'🏆':'😅'; document.getElementById('vtm-r-title').textContent=pct>=0.7?'Arrasou!':'Quase!'; document.getElementById('vtm-r-score').textContent=vtmScore+' de '+vtmData.length+' corretos ('+Math.round(pct*100)+'%)'; if(pct>=0.7){launchConfetti();launchConfetti();} }
+function restartVTM(){ vtmIndex=0;vtmScore=0; document.getElementById('vtm-result').style.display='none'; document.getElementById('vtm-body').style.display='block'; renderVTM(); }
+
+/* ── CARTAS DE AMOR ── */
+const loveCards=[{e:'🤍',msg:'Você é minha outra metade. Sempre soube disso.'},{e:'💌',msg:'Eu esperaria você até a eternidade. Sem dúvida nenhuma.'},{e:'🍫',msg:'Aquele chocolate na Igreja foi o melhor presente que já dei na vida.'},{e:'💋',msg:'Você não precisou pedir. Você me olhou e escolheu.'},{e:'🏃',msg:'Fiquei em último lugar e não me arrependo de nada. Fiz o que tinha que fazer.'},{e:'🏔️',msg:'Com você, qualquer lugar vira especial. O mundo é mais bonito quando você está junto.'},{e:'🏊',msg:'Eu sempre vou cuidar de você. Sempre.'},{e:'🏠',msg:'Nossa casinha já tem nosso amor antes mesmo das chaves chegarem.'},{e:'😂',msg:'Dois palhaços juntos é o melhor que pode acontecer.'},{e:'🙏',msg:'Com Cristo no centro, chegamos até aqui. E vamos muito mais longe.'},{e:'💍',msg:'Em 16 de janeiro de 2027, vou ser o homem mais feliz do mundo.'},{e:'🤍',msg:'Te amo, Mozin. Hoje, amanhã e sempre.'}];
+function initLoveCards(){ const g=document.getElementById('love-grid'); g.innerHTML=''; loveCards.forEach((card,i)=>{ const el=document.createElement('div'); el.className='love-card'; el.innerHTML='<div class="love-inner"><div class="love-front">💕</div><div class="love-back"><span class="love-back-emoji">'+card.e+'</span><span class="love-back-text">'+card.msg+'</span></div></div>'; el.addEventListener('click',()=>{ el.classList.toggle('flipped'); if(el.classList.contains('flipped')) triggerBurst(el.getBoundingClientRect().left+el.offsetWidth/2,el.getBoundingClientRect().top+el.offsetHeight/2,4); }); g.appendChild(el); }); }
+
+/* ── CURSOR ── */
+const cursor=document.getElementById('cursor');
+const sparkEm=['💕','✨','🌸','💗','⭐','🌺'];
+let lastSpark=0;
+document.addEventListener('mousemove',e=>{ cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'; if(Date.now()-lastSpark>110){lastSpark=Date.now();spawnSpark(e.clientX,e.clientY);} });
+function spawnSpark(x,y){ const el=document.createElement('div');el.className='spark';el.textContent=sparkEm[Math.floor(Math.random()*sparkEm.length)];el.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(.5+Math.random()*.55)+'rem';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove()); }
+
+/* ── BURST ── */
+let lastTap=0;
+document.addEventListener('touchend',e=>{ const now=Date.now(),t=e.changedTouches[0]; if(now-lastTap<340){triggerBurst(t.clientX,t.clientY,8);e.preventDefault();} lastTap=now; },{passive:false});
+document.addEventListener('dblclick',e=>triggerBurst(e.clientX,e.clientY,8));
+function triggerBurst(x,y,n=6){ const em=['💖','💗','💕','❤️','🌸','💓','✨','🌺']; for(let i=0;i<n;i++) setTimeout(()=>{ const el=document.createElement('div');el.className='ripple-heart';const ox=(Math.random()-.5)*70,oy=(Math.random()-.5)*70;el.textContent=em[Math.floor(Math.random()*em.length)];el.style.cssText='left:'+(x+ox)+'px;top:'+(y+oy)+'px;font-size:'+(.9+Math.random()*.9)+'rem;animation-duration:'+(.4+Math.random()*.35)+'s';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove()); },i*55); }
+
+/* ── HEARTS ── */
+const hcanvas=document.getElementById('hearts-canvas'),bgEm=['💕','💗','🌸','🌺','❤️','✨','💖','🌷'];
+function spawnBgHeart(){ const el=document.createElement('div');el.className='fheart';el.textContent=bgEm[Math.floor(Math.random()*bgEm.length)];const dur=9+Math.random()*9;el.style.cssText='left:'+(Math.random()*100)+'vw;bottom:-30px;animation-duration:'+dur+'s;animation-delay:'+(Math.random()*3)+'s;font-size:'+(.65+Math.random()*1.1)+'rem';hcanvas.appendChild(el);setTimeout(()=>el.remove(),(dur+3)*1000); }
+for(let i=0;i<12;i++) spawnBgHeart();
+setInterval(spawnBgHeart,2100);
+
+/* ── CONFETTI ── */
+const confColors=['#e05080','#f5d8a0','#4ade80','#60a5fa','#f472b6','#c9954c','#fff'];
+function launchConfetti(){ for(let i=0;i<40;i++) setTimeout(()=>{ const el=document.createElement('div');el.className='confetti-piece';el.style.cssText='left:'+(Math.random()*100)+'vw;top:-10px;background:'+confColors[Math.floor(Math.random()*confColors.length)]+';width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px;border-radius:'+(Math.random()>.5?'50%':'2px')+';animation-duration:'+(1.5+Math.random()*1.5)+'s;animation-delay:'+(Math.random()*.5)+'s;';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove()); },i*30); }
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg){ const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ── SHAKE ── */
+let lX=null,lY=null,lZ=null,lastShake=0;
+if(window.DeviceMotionEvent){ window.addEventListener('devicemotion',e=>{ const a=e.accelerationIncludingGravity;if(!a)return; if(lX!==null){ if(Math.abs(a.x-lX)+Math.abs(a.y-lY)+Math.abs(a.z-lZ)>28){ const now=Date.now(); if(now-lastShake>1300){lastShake=now;triggerBurst(window.innerWidth/2,window.innerHeight/2,18);launchConfetti();if(navigator.vibrate)navigator.vibrate(60);} } } lX=a.x;lY=a.y;lZ=a.z; }); }
+
+/* ── DESKTOP STRIP CAROUSEL ── */
+function buildDesktopCarousels(){
+  if(window.innerWidth<900)return;
+  document.querySelectorAll('.strip-section').forEach(section=>{
+    if(section.querySelector('.strip-carousel-wrap'))return;
+    const cards=section.querySelectorAll('.strip-card');
+    if(!cards.length)return;
+    const photos=Array.from(cards).map(c=>({src:c.querySelector('img').getAttribute('src'),label:c.querySelector('.sc-label')?.textContent||''}));
+    let idx=0;
+    const wrap=document.createElement('div');
+    wrap.className='strip-carousel-wrap';
+    const imgWrap=document.createElement('div');
+    imgWrap.className='strip-car-img';
+    const img=document.createElement('img');
+    img.src=photos[0].src;img.alt='';
+    imgWrap.appendChild(img);
+    const ctrl=document.createElement('div');
+    ctrl.className='strip-car-ctrl';
+    const count=document.createElement('span');
+    count.className='sc-count';
+    count.textContent='1 / '+photos.length;
+    function show(i){
+      img.style.opacity='0';
+      setTimeout(()=>{img.src=photos[i].src;img.style.opacity='1';},160);
+      count.textContent=(i+1)+' / '+photos.length;
+    }
+    const prev=document.createElement('button');
+    prev.className='sc-arr';prev.innerHTML='&#8249;';prev.title='Anterior';
+    prev.addEventListener('click',()=>{idx=(idx-1+photos.length)%photos.length;show(idx);});
+    const next=document.createElement('button');
+    next.className='sc-arr';next.innerHTML='&#8250;';next.title='Próxima';
+    next.addEventListener('click',()=>{idx=(idx+1)%photos.length;show(idx);});
+    imgWrap.addEventListener('click',()=>{idx=(idx+1)%photos.length;show(idx);});
+    ctrl.appendChild(prev);ctrl.appendChild(count);ctrl.appendChild(next);
+    wrap.appendChild(imgWrap);wrap.appendChild(ctrl);
+    section.appendChild(wrap);
+  });
+}
+
+/* ── INIT ── */
+buildDots();
+renderQuestion();
+initMemory();
+initWordSearch();
+initLoveCards();
+renderVTM();
+setTimeout(()=>{ if(slides[0]) activateSlide(slides[0]); buildDesktopCarousels(); },150);
+</script>
+</body>
+</html>
