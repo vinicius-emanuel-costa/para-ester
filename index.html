@@ -147,7 +147,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 /* ── STRIP ── */
 .strip-section{padding:.6rem 0 0;background:var(--dark);}
 .strip-header{padding:0 1.4rem .65rem;font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-lt);opacity:.85;}
-.strip-track{display:flex;gap:.7rem;padding:0 1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.strip-track{display:flex;gap:.7rem;padding:0 1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;}
 .strip-track::-webkit-scrollbar{display:none}
 .strip-card{flex:0 0 56vw;max-width:210px;scroll-snap-align:start;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:3/4;}
 .strip-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
@@ -460,7 +460,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
           <p class="ch-meta-tag">como tudo começou</p>
           <p class="ch-meta-text">Ninguém escolhe onde vai se encontrar. Mas aquele acampamento não foi coincidência nenhuma.</p>
           <button class="tap-reveal" data-target="rv0"><span class="tr-icon">💌</span> ler essa parte</button>
-          <div class="reveal-box" id="rv0"><p>Ela me achava um cria. Olhava com aquela cara de "esse aí não" — e eu ficava enxergando ela de longe, guardando aquilo no peito sem saber ainda dar nome.</p><p>Depois do acampamento, continuei aparecendo. Não de forma forçada, não de forma desesperada. Fui chegando de mansinho, com paciência, com um chocolate na mão certa hora, com gentileza nos momentos que importavam.</p><p>Ela até gostava de um amigo meu naquele tempo. E mesmo assim não saí do campo. Porque o que eu sentia por ela era maior do que qualquer orgulho.</p><p>Alguma coisa foi mudando. Aos poucos, ela começou a me ver diferente. E quando percebi que ela também tinha me guardado no coração, soube que aquela história ia longe.</p></div>
+          <div class="reveal-box" id="rv0"><p>Ela me achava um cria. Olhava com aquela cara de "esse aí não", e eu ficava enxergando ela de longe, guardando aquilo no peito sem saber ainda dar nome.</p><p>Depois do acampamento, continuei aparecendo. Não de forma forçada, não de forma desesperada. Fui chegando de mansinho, com paciência, com um chocolate na mão certa hora, com gentileza nos momentos que importavam.</p><p>Ela até gostava de um amigo meu naquele tempo. E mesmo assim não saí do campo. Porque o que eu sentia por ela era maior do que qualquer orgulho.</p><p>Alguma coisa foi mudando. Aos poucos, ela começou a me ver diferente. E quando percebi que ela também tinha me guardado no coração, soube que aquela história ia longe.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -498,9 +498,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
       <div class="dw"><span class="rose">ela escolheu.</span></div>
       <div class="ch-meta">
         <p class="ch-meta-tag">14 de julho de 2022</p>
-        <p class="ch-meta-text">Eu deixei na mão dela. E quando ela foi, foi porque quis — sem eu ter pedido nada.</p>
+        <p class="ch-meta-text">Eu deixei na mão dela. E quando ela foi, foi porque quis, sem eu ter pedido nada.</p>
         <button class="tap-reveal" data-target="rv1"><span class="tr-icon">💋</span> o que aconteceu ali</button>
-        <div class="reveal-box" id="rv1"><p>Ela me recusou várias vezes. E eu fui entendendo que forçar jamais seria o caminho. O que eu sentia por ela era maior do que qualquer urgência.</p><p>Um dia falei, com calma: "se um dia você quiser me beijar, pode." E deixei assim. Sem pressão, sem expectativa declarada.</p><p>Foi na EBF. O ensaio tinha acabado, o salão esvaziando aos poucos. A gente foi beber água.</p><p>Ela me olhou de um jeito diferente.</p><p>E me beijou.</p><p>14 de julho de 2022. Ela não precisou de nenhum convite formal. Ela escolheu — e isso foi a coisa mais bonita que alguém já fez por mim.</p></div>
+        <div class="reveal-box" id="rv1"><p>Ela me recusou várias vezes. E eu fui entendendo que forçar jamais seria o caminho. O que eu sentia por ela era maior do que qualquer urgência.</p><p>Um dia falei, com calma: "se um dia você quiser me beijar, pode." E deixei assim. Sem pressão, sem expectativa declarada.</p><p>Foi na EBF. O ensaio tinha acabado, o salão esvaziando aos poucos. A gente foi beber água.</p><p>Ela me olhou de um jeito diferente.</p><p>E me beijou.</p><p>14 de julho de 2022. Ela não precisou de nenhum convite formal. Ela escolheu. E isso foi a coisa mais bonita que alguém já fez por mim.</p></div>
       </div>
     </div>
     <div class="ch-frame-wrap">
@@ -519,10 +519,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
       <div class="dw"><span>valeu cada</span></div>
       <div class="dw"><span class="rose">segundo.</span></div>
       <div class="ch-meta">
-        <p class="ch-meta-tag">o pedido de namoro — 08/09/2023</p>
+        <p class="ch-meta-tag">o pedido de namoro · 08/09/2023</p>
         <p class="ch-meta-text">Quem ama sabe esperar. E ela valia cada segundo desse tempo todo.</p>
         <button class="tap-reveal" data-target="rv2"><span class="tr-icon">💍</span> o que esse tempo foi</button>
-        <div class="reveal-box" id="rv2"><p>Um ano e seis meses entre o beijo e o namoro oficial. Um lugar estranho, bonito e às vezes difícil de habitar — mais que amigos, menos que namorados.</p><p>Meu sogro foi firme. Pediu que a gente esperasse, que se preparasse, que tratasse aquilo com seriedade. E eu entendi que ele tinha razão.</p><p>Nesse tempo eu me batizei. Lemos três livros sobre relacionamento juntos. Oramos, conversamos de verdade, nos conhecemos sem a pressa de precisar ser alguma coisa.</p><p>E quando finalmente chegou o dia — os pais dela chamaram os meus para uma conversa longa, séria, cheia de peso bom — eu fiz o pedido.</p><p>Quase esqueci de entregar a aliança. Quase.</p><p>08 de setembro de 2023. Daquele dia em diante, tudo foi oficial — e cada dia de espera tinha valido.</p></div>
+        <div class="reveal-box" id="rv2"><p>Um ano e seis meses entre o beijo e o namoro oficial. Um lugar estranho, bonito e às vezes difícil de habitar, mais que amigos, menos que namorados.</p><p>Meu sogro foi firme. Pediu que a gente esperasse, que se preparasse, que tratasse aquilo com seriedade. E eu entendi que ele tinha razão.</p><p>Nesse tempo eu me batizei. Lemos três livros sobre relacionamento juntos. Oramos, conversamos de verdade, nos conhecemos sem a pressa de precisar ser alguma coisa.</p><p>E quando finalmente chegou o dia, os pais dela chamaram os meus para uma conversa longa, séria, cheia de peso bom, eu fiz o pedido.</p><p>Quase esqueci de entregar a aliança. Quase.</p><p>08 de setembro de 2023. Daquele dia em diante, tudo foi oficial. E cada dia de espera tinha valido.</p></div>
       </div>
     </div>
     <div class="ch-frame-wrap">
@@ -544,7 +544,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
           <p class="ch-meta-tag">a corrida dos bombeiros</p>
           <p class="ch-meta-text">Treinamos com muita fé. Chegamos em último com ainda mais risada. E eu não trocaria esse dia por um pódio nenhum.</p>
           <button class="tap-reveal" data-target="rv3"><span class="tr-icon">🏃</span> como foi aquilo</button>
-          <div class="reveal-box" id="rv3"><p>Poucos meses de namoro e já tínhamos um plano grandioso: a Corrida dos Bombeiros. Treinamos três semanas achando que íamos arrasar.</p><p>Chegamos lá cheios de confiança. Saímos em último.</p><p>A Ester passou mal no meio do caminho. E eu fiquei do lado — passo a passo, no ritmo dela, até o final. Naquela época eu poderia ter terminado bem se fosse sozinho. Mas isso não passou pela minha cabeça nem por um segundo.</p><p>Chegamos juntos. Em último. Com muito mais risada do que medalha.</p><p>Foi nesse dia que entendi, de um jeito concreto, como vai ser o resto da vida: sempre ao lado dela. Até o último passo — seja qual for.</p></div>
+          <div class="reveal-box" id="rv3"><p>Poucos meses de namoro e já tínhamos um plano grandioso: a Corrida dos Bombeiros. Treinamos três semanas achando que íamos arrasar.</p><p>Chegamos lá cheios de confiança. Saímos em último.</p><p>A Ester passou mal no meio do caminho. E eu fiquei do lado, passo a passo, no ritmo dela, até o final. Naquela época eu poderia ter terminado bem se fosse sozinho. Mas isso não passou pela minha cabeça nem por um segundo.</p><p>Chegamos juntos. Em último. Com muito mais risada do que medalha.</p><p>Foi nesse dia que entendi, de um jeito concreto, como vai ser o resto da vida: sempre ao lado dela. Até o último passo, seja qual for.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -579,7 +579,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
           <p class="ch-meta-tag">nosso programa favorito</p>
           <p class="ch-meta-text">O filme pouco importa. O que importa é a sala escura, o pipoca na mão e ela do meu lado.</p>
           <button class="tap-reveal" data-target="rv4"><span class="tr-icon">🎬</span> sobre o cinema</button>
-          <div class="reveal-box" id="rv4"><p>Desde que namoramos, o cinema virou coisa nossa. Não importa o que tiver passando. Não importa se o filme é bom ou ruim. O que importa é estar lá com ela, no escuro, dividindo aquele momento que é só nosso.</p><p>Cada vez que sento do lado dela numa sala de cinema, fico imaginando como vai ser na nossa casinha. Os dois no sofá, filme passando, ela de pertinho — e o mundo lá fora sem muita importância.</p><p>Simples assim. E já é tudo.</p></div>
+          <div class="reveal-box" id="rv4"><p>Desde que namoramos, o cinema virou coisa nossa. Não importa o que tiver passando. Não importa se o filme é bom ou ruim. O que importa é estar lá com ela, no escuro, dividindo aquele momento que é só nosso.</p><p>Cada vez que sento do lado dela numa sala de cinema, fico imaginando como vai ser na nossa casinha. Os dois no sofá, filme passando, ela de pertinho, e o mundo lá fora sem muita importância.</p><p>Simples assim. E já é tudo.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -612,7 +612,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
           <p class="ch-meta-tag">bem arrumados, combinando</p>
           <p class="ch-meta-text">Não é só roupa que combina. É o jeito de ser, de rir, de olhar pro mundo.</p>
           <button class="tap-reveal" data-target="rv5"><span class="tr-icon">👗</span> o que cada foto me faz pensar</button>
-          <div class="reveal-box" id="rv5"><p>A gente sempre combinou — não só nas roupas, mas no jeito de ser. Mas tem algo especial que acontece quando a gente se arruma junto. Roupa de gala, combinando, ela linda demais. Eu olho pra ela e fico sem palavras.</p><p>Cada foto nossa assim me leva direto pro altar. No dia em que ela vai aparecer de branco e eu vou estar lá tentando segurar as lágrimas na frente de todo mundo.</p><p>Já sei que vou falhar nessa parte. E não me arrependo um segundo.</p></div>
+          <div class="reveal-box" id="rv5"><p>A gente sempre combinou, não só nas roupas, mas no jeito de ser. Mas tem algo especial que acontece quando a gente se arruma junto. Roupa de gala, combinando, ela linda demais. Eu olho pra ela e fico sem palavras.</p><p>Cada foto nossa assim me leva direto pro altar. No dia em que ela vai aparecer de branco e eu vou estar lá tentando segurar as lágrimas na frente de todo mundo.</p><p>Já sei que vou falhar nessa parte. E não me arrependo um segundo.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -648,7 +648,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
         <div class="dw"><span class="rose">mais bonito.</span></div>
         <div class="ch-meta">
           <p class="ch-meta-tag">Campos do Jordão</p>
-          <p class="ch-meta-text">Frio, família, lugares lindos — e eu percebendo que não consigo mais imaginar viagem nenhuma sem ela do meu lado.</p>
+          <p class="ch-meta-text">Frio, família, lugares lindos, e eu percebendo que não consigo mais imaginar viagem nenhuma sem ela do meu lado.</p>
           <button class="tap-reveal" data-target="rv6"><span class="tr-icon">🏔️</span> essa viagem</button>
           <div class="reveal-box" id="rv6"><p>Nossa primeira viagem juntos. Campos do Jordão, com meus pais, cheio de lugares lindos e muito frio.</p><p>Tiramos as fotos mais lindas que a gente tem até hoje. Eu um pouquinho gordinho, ela perfeita como sempre.</p><p>Mas mais do que qualquer paisagem, essa viagem me mostrou algo que não consigo mais ignorar: não consigo viajar sem ela. Não é o lugar. É quem está do meu lado que faz tudo valer.</p><p>Fico pensando na gente daqui a uns anos, viajando com nossa família, ou só nós dois perdidos por aí. E quando a gente tiver velhinho, com álbum cheio de fotos de cada canto do mundo que exploramos juntos.</p><p>O mundo é mais bonito quando ela está junto. Ponto.</p></div>
         </div>
@@ -690,9 +690,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
         <div class="dw"><span class="rose">eu nunca tão feliz.</span></div>
         <div class="ch-meta">
           <p class="ch-meta-tag">Ubatuba</p>
-          <p class="ch-meta-text">Um sofá no meio do mar, adrenalina, cusparada na cara — e eu carregando ela nadando até a praia. Porque é isso que faço.</p>
+          <p class="ch-meta-text">Um sofá no meio do mar, adrenalina, cusparada na cara, e eu carregando ela nadando até a praia. Porque é isso que faço.</p>
           <button class="tap-reveal" data-target="rv7"><span class="tr-icon">🌊</span> a aventura toda</button>
-          <div class="reveal-box" id="rv7"><p>Ubatuba. Primeira vez na praia juntos. E que estreia.</p><p>Tinha um sofá no meio do mar, arrastado por uma lancha em alta velocidade. Olhei pra ela e disse que ia ser incrível. Ela topou — por dentro apavorada, mas topou. E isso já diz tudo sobre ela.</p><p>Segurei ela várias vezes pra não voar. Cuspi sem querer na cara dela em pleno mar. A gente gritava, ria e se desesperava ao mesmo tempo — foi caótico e perfeito.</p><p>Na hora de voltar, lembrei que ela não sabia nadar. Então fiz o que tinha que fazer: carreguei ela nadando até a praia. Simples assim. Eu cuido dela. Sempre vou cuidar.</p><p>Mas Ubatuba não foi só adrenalina. Foi churros na beira da praia, caminhadas, músicas, momentos que ficaram gravados de um jeito que nenhuma foto consegue capturar por inteiro.</p><p>A praia é linda. Mas ela deixou tudo mais bonito.</p></div>
+          <div class="reveal-box" id="rv7"><p>Ubatuba. Primeira vez na praia juntos. E que estreia.</p><p>Tinha um sofá no meio do mar, arrastado por uma lancha em alta velocidade. Olhei pra ela e disse que ia ser incrível. Ela topou, por dentro apavorada, mas topou. E isso já diz tudo sobre ela.</p><p>Segurei ela várias vezes pra não voar. Cuspi sem querer na cara dela em pleno mar. A gente gritava, ria e se desesperava ao mesmo tempo. Foi caótico e perfeito.</p><p>Na hora de voltar, lembrei que ela não sabia nadar. Então fiz o que tinha que fazer: carreguei ela nadando até a praia. Simples assim. Eu cuido dela. Sempre vou cuidar.</p><p>Mas Ubatuba não foi só adrenalina. Foi churros na beira da praia, caminhadas, músicas, momentos que ficaram gravados de um jeito que nenhuma foto consegue capturar por inteiro.</p><p>A praia é linda. Mas ela deixou tudo mais bonito.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -735,7 +735,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
           <p class="ch-meta-tag">nossas saidinhas</p>
           <p class="ch-meta-text">Nada grandioso. Só nós dois num dia qualquer, transformando aquele dia em algo que não esquecemos.</p>
           <button class="tap-reveal" data-target="rv8"><span class="tr-icon">🌸</span> esses dias</button>
-          <div class="reveal-box" id="rv8"><p>Quando o pai dela saía em missões pelos Gideões, a gente aproveitava aquela janela de liberdade.</p><p>Passeios, conversas, risadas, nada que cabia em Instagram — só o tipo de memória que fica em você de verdade.</p><p>Nada grandioso. Só eu e ela, num dia qualquer, fazendo desse dia exatamente o que ele precisava ser.</p><p>Às vezes é exatamente isso que mais fica na memória.</p></div>
+          <div class="reveal-box" id="rv8"><p>Quando o pai dela saía em missões pelos Gideões, a gente aproveitava aquela janela de liberdade.</p><p>Passeios, conversas, risadas, nada que cabia em Instagram, só o tipo de memória que fica em você de verdade.</p><p>Nada grandioso. Só eu e ela, num dia qualquer, fazendo desse dia exatamente o que ele precisava ser.</p><p>Às vezes é exatamente isso que mais fica na memória.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -765,9 +765,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
         <div class="dw"><span class="gold">como uma virada.</span></div>
         <div class="ch-meta">
           <p class="ch-meta-tag">nossa nova família</p>
-          <p class="ch-meta-text">Deixamos a frieza espiritual para trás e encontramos um lugar de ferver de verdade — e é lá que vamos nos casar.</p>
+          <p class="ch-meta-text">Deixamos a frieza espiritual para trás e encontramos um lugar de ferver de verdade, e é lá que vamos nos casar.</p>
           <button class="tap-reveal" data-target="rv9"><span class="tr-icon">🙏</span> o que a IBV representa</button>
-          <div class="reveal-box" id="rv9"><p>A IBV chegou como uma virada real nas nossas vidas.</p><p>Deixamos para trás a frieza espiritual, as memórias pesadas de outro lugar, e encontramos uma igreja onde dá vontade de ferver por Cristo de verdade.</p><p>Foi lá que a gente buscou junto — família, propósito, fé, um ao outro. Com Cristo no centro de tudo. Porque sem Ele, nada do que a gente construiu teria acontecido do jeito que aconteceu.</p><p>Ganhamos amigos que apontam sempre para o melhor amigo que existe. Muitos deles vão estar ao nosso lado como padrinhos no dia mais importante das nossas vidas.</p><p>E é na IBV que vamos nos casar. O lugar onde tudo faz sentido.</p></div>
+          <div class="reveal-box" id="rv9"><p>A IBV chegou como uma virada real nas nossas vidas.</p><p>Deixamos para trás a frieza espiritual, as memórias pesadas de outro lugar, e encontramos uma igreja onde dá vontade de ferver por Cristo de verdade.</p><p>Foi lá que a gente buscou junto, família, propósito, fé, um ao outro. Com Cristo no centro de tudo. Porque sem Ele, nada do que a gente construiu teria acontecido do jeito que aconteceu.</p><p>Ganhamos amigos que apontam sempre para o melhor amigo que existe. Muitos deles vão estar ao nosso lado como padrinhos no dia mais importante das nossas vidas.</p><p>E é na IBV que vamos nos casar. O lugar onde tudo faz sentido.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -798,9 +798,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
         <div class="dw"><span class="rose">sempre.</span></div>
         <div class="ch-meta">
           <p class="ch-meta-tag">nossas palhaçadas</p>
-          <p class="ch-meta-text">Ela passa skincare na minha cara, testa maquiagem em mim sem pedir licença — e isso é cuidado. É ela sendo ela.</p>
+          <p class="ch-meta-text">Ela passa skincare na minha cara, testa maquiagem em mim sem pedir licença. E isso é cuidado. É ela sendo ela.</p>
           <button class="tap-reveal" data-target="rv10"><span class="tr-icon">😂</span> sobre nossas palhaçadas</button>
-          <div class="reveal-box" id="rv10"><p>A gente é assim. Dois palhaços juntos — e não trocaria isso por nada.</p><p>Ela passa skincare na minha cara. Corta minha unha. Passa creme no meu pé. Testa maquiagem em mim sem nem pedir permissão.</p><p>Parece bobagem, mas não é. É cuidado real. É ela me cuidando do jeito dela, com aquela leveza que só ela tem. É carinho em formato de risada.</p><p>Nossas risadas juntos são uma das coisas que mais me fazem feliz nessa vida. E mostra que a vida ao lado dela nunca vai ser sem graça — jamais.</p></div>
+          <div class="reveal-box" id="rv10"><p>A gente é assim. Dois palhaços juntos, e não trocaria isso por nada.</p><p>Ela passa skincare na minha cara. Corta minha unha. Passa creme no meu pé. Testa maquiagem em mim sem nem pedir permissão.</p><p>Parece bobagem, mas não é. É cuidado real. É ela me cuidando do jeito dela, com aquela leveza que só ela tem. É carinho em formato de risada.</p><p>Nossas risadas juntos são uma das coisas que mais me fazem feliz nessa vida. E mostra que a vida ao lado dela nunca vai ser sem graça, jamais.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -833,9 +833,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
         <div class="dw"><span class="rose">de fé.</span></div>
         <div class="ch-meta">
           <p class="ch-meta-tag">nosso lar</p>
-          <p class="ch-meta-text">Deus abriu uma porta enquanto eu ainda era estagiário. E eu entrei com tudo — porque queria construir um lar com ela.</p>
+          <p class="ch-meta-text">Deus abriu uma porta enquanto eu ainda era estagiário. E eu entrei com tudo, porque queria construir um lar com ela.</p>
           <button class="tap-reveal" data-target="rv11"><span class="tr-icon">🏠</span> nossa casinha</button>
-          <div class="reveal-box" id="rv11"><p>Com 19 anos recebi uma proposta de comprar um apartamento. Ainda era estagiário, salário pequeno, mas algo dentro de mim disse que não podia deixar passar. Hoje sei que não era instinto. Era Deus abrindo uma porta.</p><p>Fui efetivado com 19 anos ainda. O salário melhorou. Chamei a Ester pra ver o apartamento — só pra ver, sem compromisso. A gente viu. E eu soube que era viável.</p><p>Meus pais foram fundamentais na entrada e nos primeiros meses. Depois o salário subiu, ela conseguiu um bom emprego, e começamos a pagar juntos. Deus foi honrando cada passo de fé, um por um.</p><p>Nossa casinha. Nosso lar. Construído aos poucos, do jeito certo, com as mãos Dele sobre tudo.</p><p><em>"Se o Senhor não edificar a casa, em vão trabalham os que a edificam." — Salmos 127:1</em></p></div>
+          <div class="reveal-box" id="rv11"><p>Com 19 anos recebi uma proposta de comprar um apartamento. Ainda era estagiário, salário pequeno, mas algo dentro de mim disse que não podia deixar passar. Hoje sei que não era instinto. Era Deus abrindo uma porta.</p><p>Fui efetivado com 19 anos ainda. O salário melhorou. Chamei a Ester pra ver o apartamento, só pra ver, sem compromisso. A gente viu. E eu soube que era viável.</p><p>Meus pais foram fundamentais na entrada e nos primeiros meses. Depois o salário subiu, ela conseguiu um bom emprego, e começamos a pagar juntos. Deus foi honrando cada passo de fé, um por um.</p><p>Nossa casinha. Nosso lar. Construído aos poucos, do jeito certo, com as mãos Dele sobre tudo.</p><p><em>"Se o Senhor não edificar a casa, em vão trabalham os que a edificam." (Salmos 127:1)</em></p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -867,9 +867,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
         <div class="dw"><span class="rose">disse sim.</span></div>
         <div class="ch-meta">
           <p class="ch-meta-tag">19 de julho de 2025</p>
-          <p class="ch-meta-text">Churrasco, família reunida, uma oração — e o momento mais esperado de toda a minha vida.</p>
+          <p class="ch-meta-text">Churrasco, família reunida, uma oração, e o momento mais esperado de toda a minha vida.</p>
           <button class="tap-reveal" data-target="rv12"><span class="tr-icon">💍</span> aquele dia</button>
-          <div class="reveal-box" id="rv12"><p>No dia anterior já estava acontecendo. Cortando tudo para o churrasco, preparando cada detalhe, sentindo que o dia seguinte ia ser diferente de todos os outros da vida.</p><p>19 de julho de 2025. Acordamos cedo, a família foi chegando aos poucos. Comemos muito, abraçamos os parentes, vimos as duas famílias juntas num mesmo lugar — porque casamento nunca é só dois. É a junção de tudo que formou cada um.</p><p>Fizemos uma oração juntos. E chegou aquele momento. Aquele suspiro de quem sabe o que está prestes a acontecer.</p><p>O pedido.</p><p>Ela disse sim.</p><p>E quando ela disse sim, soube que cada espera, cada passo de fé, cada risada em último lugar, cada chocolate na porta da Igreja — tudo aquilo tinha valido.</p><p>16 de janeiro de 2027 nunca esteve tão perto.</p></div>
+          <div class="reveal-box" id="rv12"><p>No dia anterior já estava acontecendo. Cortando tudo para o churrasco, preparando cada detalhe, sentindo que o dia seguinte ia ser diferente de todos os outros da vida.</p><p>19 de julho de 2025. Acordamos cedo, a família foi chegando aos poucos. Comemos muito, abraçamos os parentes, vimos as duas famílias juntas num mesmo lugar, porque casamento nunca é só dois. É a junção de tudo que formou cada um.</p><p>Fizemos uma oração juntos. E chegou aquele momento. Aquele suspiro de quem sabe o que está prestes a acontecer.</p><p>O pedido.</p><p>Ela disse sim.</p><p>E quando ela disse sim, soube que cada espera, cada passo de fé, cada risada em último lugar, cada chocolate na porta da Igreja, tudo aquilo tinha valido.</p><p>16 de janeiro de 2027 nunca esteve tão perto.</p></div>
         </div>
       </div>
       <div class="ch-frame-wrap">
@@ -902,7 +902,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
     <p class="section-tag">nosso amor em números</p>
     <h2 class="section-h">Nosso Amor</h2>
     <div class="stats-grid">
-      <div class="stat-item"><div class="stat-num" id="st-dias">—</div><div class="stat-lbl">dias juntos</div></div>
+      <div class="stat-item"><div class="stat-num" id="st-dias">...</div><div class="stat-lbl">dias juntos</div></div>
       <div class="stat-item"><div class="stat-num">2</div><div class="stat-lbl">viagens juntos</div></div>
       <div class="stat-item"><div class="stat-num">1</div><div class="stat-lbl">aliança pra sempre</div></div>
       <div class="stat-item"><div class="stat-num">∞</div><div class="stat-lbl">amor por você</div></div>
@@ -968,7 +968,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 
       <p class="carta-p">Já sei que vou falhar nessa parte. E não vou me arrepender nem um segundo.</p>
 
-      <p class="carta-p">Fiz essa página para você. Para que qualquer dia que abrir, saiba o quanto é amada — e o quanto cada capítulo dessa história, mesmo os mais difíceis, eu não trocaria por nada. Porque tudo me trouxe até você.</p>
+      <p class="carta-p">Fiz essa página para você. Para que qualquer dia que abrir, saiba o quanto é amada, e o quanto cada capítulo dessa história, mesmo os mais difíceis, eu não trocaria por nada. Porque tudo me trouxe até você.</p>
 
       <p class="carta-p"><em>E você, Ester, é o melhor lugar onde eu já cheguei.</em></p>
 
@@ -1257,7 +1257,7 @@ function showResult(){
     document.getElementById('r-title').textContent='Reprovada!';
     document.getElementById('r-title').style.color='var(--rose-lt)';
     document.getElementById('r-score').textContent=score+' de '+quizData.length+' acertos ('+Math.round(pct*100)+'%)';
-    document.getElementById('r-msg').textContent='Reprovada! Mas pode vir buscar o beijo mesmo assim — porque eu te amo independente de qualquer nota. 💕';
+    document.getElementById('r-msg').textContent='Reprovada! Mas pode vir buscar o beijo mesmo assim, porque eu te amo independente de qualquer nota. 💕';
     document.getElementById('r-kiss').textContent='😘';
     triggerBurst(window.innerWidth/2,window.innerHeight/2,8);
   }
@@ -1364,7 +1364,7 @@ let spinning=false,spinAngle=0;
 function spinLove(){ if(spinning)return; spinning=true; document.getElementById('spin-btn').disabled=true; const extra=Math.random()*360,spins=5+Math.floor(Math.random()*4),totalDeg=spins*360+extra,canvas=document.getElementById('spin-canvas');let start=null;const dur=3000;function easeOut(t){return 1-Math.pow(1-t,3);}function step(ts){if(!start)start=ts;const prog=Math.min((ts-start)/dur,1);canvas.style.transform='rotate('+(easeOut(prog)*totalDeg)+'deg)';if(prog<1){requestAnimationFrame(step);return;}spinning=false;spinAngle=(spinAngle+totalDeg)%360;document.getElementById('spin-btn').disabled=false;const segDeg=360/spinPrizes.length,norm=(360-(spinAngle%360)+270)%360,idx=Math.floor(norm/segDeg)%spinPrizes.length,prize=spinPrizes[idx];const sr=document.getElementById('spin-result');sr.querySelector('.spin-emoji').textContent=prize.e;sr.querySelector('.spin-text').textContent=prize.t;triggerBurst(window.innerWidth/2,window.innerHeight*.5,8);if(navigator.vibrate)navigator.vibrate([50,20,50]);}requestAnimationFrame(step); }
 
 /* ── VTM ── */
-const vtmData=[{q:'O Vinícius achou a Ester linda desde o primeiro momento no acampamento',answer:true,feedbackRight:'Correto! Ele já ficou de olho nela desde o primeiro segundo 😊',feedbackWrong:'Errou! Ele achava ela linda desde o começo — só ela que não gostava dele 😄'},{q:'A Ester gostou do Vinícius na primeira vez que o viu',answer:false,feedbackRight:'Correto! Ela achava ele um cria e nem dava bola 😂',feedbackWrong:'Errou! Ela achava ele um cria — mal queria saber 😄'},{q:'O primeiro beijo foi dentro de um café',answer:false,feedbackRight:'Correto! Foi na EBF! Depois de um ensaio, ela foi buscar água e o beijou 💋',feedbackWrong:'Errou! O beijo foi na EBF, não num café 💋'},{q:'O casal ficou 1 ano e 6 meses como "mais que amigos" antes de namorar',answer:true,feedbackRight:'Correto! O pai dela fez eles esperarem — e valeu cada segundo 💫',feedbackWrong:'Errou! Foram exatos 1 ano e 6 meses esperando 💫'},{q:'Na Corrida dos Bombeiros chegaram em primeiro lugar',answer:false,feedbackRight:'Correto! Chegaram em último — mas chegaram JUNTOS 😂',feedbackWrong:'Errou! Chegaram em ÚLTIMO! Mas juntos e com muita risada 😂'},{q:'A primeira viagem do casal foi para Campos do Jordão',answer:true,feedbackRight:'Correto! Com os pais do Vinícius, cheia de frio, amor e fotos lindas 🏔️',feedbackWrong:'Errou! Foi em Campos do Jordão, com a família dele 🏔️'},{q:'O Vinícius carregou a Ester nadando até a praia em Ubatuba',answer:true,feedbackRight:'Correto! É assim que ele cuida dela 🏊 Sempre vai cuidar!',feedbackWrong:'Errou! Sim, ele carregou ela nadando! É assim que cuida 💙'},{q:'O Vinícius tinha 21 anos quando comprou o apartamento',answer:false,feedbackRight:'Correto! Tinha apenas 19! Ainda estagiário, mas Deus abriu a porta 🏠',feedbackWrong:'Errou! Ele tinha 19 anos — jovem com muita fé 🏠'},{q:'O noivado foi em 19 de julho de 2025',answer:true,feedbackRight:'Correto! Churrasco em família, uma oração, e o sim mais esperado 💍',feedbackWrong:'Errou! O noivado foi em 19 de julho de 2025 💍'},{q:'O casamento vai ser na IBV em Varginha no dia 16 de janeiro de 2027',answer:true,feedbackRight:'Correto! IBV Varginha, 16 de janeiro de 2027. O dia mais lindo 🥹',feedbackWrong:'Errou! Vai ser na IBV Varginha! Dia 16 de janeiro de 2027 🥹'}];
+const vtmData=[{q:'O Vinícius achou a Ester linda desde o primeiro momento no acampamento',answer:true,feedbackRight:'Correto! Ele já ficou de olho nela desde o primeiro segundo 😊',feedbackWrong:'Errou! Ele achava ela linda desde o começo, só ela que não gostava dele 😄'},{q:'A Ester gostou do Vinícius na primeira vez que o viu',answer:false,feedbackRight:'Correto! Ela achava ele um cria e nem dava bola 😂',feedbackWrong:'Errou! Ela achava ele um cria, mal queria saber 😄'},{q:'O primeiro beijo foi dentro de um café',answer:false,feedbackRight:'Correto! Foi na EBF! Depois de um ensaio, ela foi buscar água e o beijou 💋',feedbackWrong:'Errou! O beijo foi na EBF, não num café 💋'},{q:'O casal ficou 1 ano e 6 meses como "mais que amigos" antes de namorar',answer:true,feedbackRight:'Correto! O pai dela fez eles esperarem, e valeu cada segundo 💫',feedbackWrong:'Errou! Foram exatos 1 ano e 6 meses esperando 💫'},{q:'Na Corrida dos Bombeiros chegaram em primeiro lugar',answer:false,feedbackRight:'Correto! Chegaram em último, mas chegaram JUNTOS 😂',feedbackWrong:'Errou! Chegaram em ÚLTIMO! Mas juntos e com muita risada 😂'},{q:'A primeira viagem do casal foi para Campos do Jordão',answer:true,feedbackRight:'Correto! Com os pais do Vinícius, cheia de frio, amor e fotos lindas 🏔️',feedbackWrong:'Errou! Foi em Campos do Jordão, com a família dele 🏔️'},{q:'O Vinícius carregou a Ester nadando até a praia em Ubatuba',answer:true,feedbackRight:'Correto! É assim que ele cuida dela 🏊 Sempre vai cuidar!',feedbackWrong:'Errou! Sim, ele carregou ela nadando! É assim que cuida 💙'},{q:'O Vinícius tinha 21 anos quando comprou o apartamento',answer:false,feedbackRight:'Correto! Tinha apenas 19! Ainda estagiário, mas Deus abriu a porta 🏠',feedbackWrong:'Errou! Ele tinha 19 anos, jovem com muita fé 🏠'},{q:'O noivado foi em 19 de julho de 2025',answer:true,feedbackRight:'Correto! Churrasco em família, uma oração, e o sim mais esperado 💍',feedbackWrong:'Errou! O noivado foi em 19 de julho de 2025 💍'},{q:'O casamento vai ser na IBV em Varginha no dia 16 de janeiro de 2027',answer:true,feedbackRight:'Correto! IBV Varginha, 16 de janeiro de 2027. O dia mais lindo 🥹',feedbackWrong:'Errou! Vai ser na IBV Varginha! Dia 16 de janeiro de 2027 🥹'}];
 let vtmIndex=0,vtmScore=0;
 function renderVTM(){ if(vtmIndex>=vtmData.length){showVTMResult();return;} document.getElementById('vtm-prog-lbl').textContent=vtmIndex+' / '+vtmData.length; document.getElementById('vtm-stmt').textContent=vtmData[vtmIndex].q; document.getElementById('vtm-feedback').style.display='none'; document.querySelectorAll('.vtm-btn').forEach(b=>b.classList.remove('disabled')); }
 function answerVTM(isTrue){ const d=vtmData[vtmIndex],correct=(isTrue===d.answer); if(correct)vtmScore++; document.querySelectorAll('.vtm-btn').forEach(b=>b.classList.add('disabled')); const fb=document.getElementById('vtm-feedback'); fb.textContent=correct?d.feedbackRight:d.feedbackWrong; fb.className='vtm-feedback '+(correct?'right':'wrong'); fb.style.display='block'; if(correct)triggerBurst(window.innerWidth/2,window.innerHeight*.4,5); setTimeout(()=>{vtmIndex++;renderVTM();},1500); }
